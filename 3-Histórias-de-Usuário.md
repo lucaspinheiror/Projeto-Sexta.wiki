@@ -37,7 +37,7 @@
 - Não se sente satisfeita com o uso de aplicativo atuais
 - Sente que não consegue organizar as tarefas para a familiar 
 
-### Perosna 3
+### Persona 3
 
 **Nome:** Joaquim
 
