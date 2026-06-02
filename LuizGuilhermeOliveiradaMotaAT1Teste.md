@@ -119,5 +119,132 @@ Altura nula
 Altura válida
 
 
-# 2. 
+# 2.
+
+# Documentação da API — Cadastro de Idoso
+
+## Endpoint
+
+POST /idoso/criar
+
+## Descrição
+
+Responsável pelo cadastro de idosos no sistema.
+
+## Requisição
+
+### Headers
+
+Content-Type: application/json
+
+### Body
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+## Respostas
+
+### 201 — Registrado com sucesso
+
+```json
+{
+  "id": 1,
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 68,
+  "peso": 82.5
+}
+```
+
+### 422 — Altura inválida
+
+```json
+{
+    "detail": [
+        {
+            "type": "less_than_equal",
+            "loc": [
+                "body",
+                "altura"
+            ],
+            "msg": "Input should be less than or equal to 3",
+            "input": 4,
+            "ctx": {
+                "le": 3.0
+            }
+        }
+    ]
+}
+```
+
+### 422 — Idade inválida
+
+```json
+{
+    "detail": [
+        {
+            "type": "less_than_equal",
+            "loc": [
+                "body",
+                "idade"
+            ],
+            "msg": "Input should be less than or equal to 130",
+            "input": 140,
+            "ctx": {
+                "le": 130
+            }
+        }
+    ]
+}
+```
+
+### 422 — Peso inválido
+
+```json
+{
+    "detail": [
+        {
+            "type": "less_than_equal",
+            "loc": [
+                "body",
+                "peso"
+            ],
+            "msg": "Input should be less than or equal to 300",
+            "input": 600,
+            "ctx": {
+                "le": 300.0
+            }
+        }
+    ]
+}
+```
+
+### 422 — Senha inválida
+
+```json
+{
+    "detail": [
+        {
+            "type": "string_too_short",
+            "loc": [
+                "body",
+                "senha"
+            ],
+            "msg": "String should have at least 8 characters",
+            "input": "2",
+            "ctx": {
+                "min_length": 8
+            }
+        }
+    ]
+}
+```
+ 
 
