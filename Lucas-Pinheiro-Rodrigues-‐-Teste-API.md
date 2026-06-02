@@ -209,6 +209,7 @@ Responsável por cadastrar parentes no sistema
 
 **422 - Nome inválido**
 
+``
 {
     "detail": [
         {
@@ -225,6 +226,7 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
+``
 
 **422 - Idade inválida**
 ``
