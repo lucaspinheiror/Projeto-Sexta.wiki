@@ -396,7 +396,7 @@ Link do relatório:
 
 https://luize-software-2438826.postman.co/workspace/Luiz-Guilherme-Oliveira-da-Mota~74008ddd-16d5-4e0a-8c91-ec98a242c242/run/50828544-78120c1c-a1de-4fc4-ba0a-c26a5efdbd91?action=share&creator=50828544&ctx=documentation
 
-# RELATÓRIO DE EXECUÇÃO DE TESTES — API DE CADASTRO DE IDOSO
+RELATÓRIO DE EXECUÇÃO DE TESTES — API DE CADASTRO DE IDOSO
 
 **Endpoint testado**
 
