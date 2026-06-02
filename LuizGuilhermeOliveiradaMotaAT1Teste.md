@@ -577,3 +577,125 @@ CT04 — PARTIÇÃO P4: IDADE VÁLIDA
 **Resultado Esperado**
 
 Atualizado com sucesso
+
+# 6 DOCUMENTACAO AP2
+# DOCUMENTAÇÃO DA API — EDIÇÃO DE IDOSO
+
+## Endpoint
+
+```http
+PUT /idoso/editar/{id}
+```
+
+## Descrição
+
+Responsável pela atualização dos dados de um idoso previamente cadastrado no sistema.
+
+## Requisição
+
+### Headers
+
+| Chave | Valor |
+|---------|---------|
+| Content-Type | application/json |
+
+### Parâmetro de Rota
+
+| Parâmetro | Tipo | Descrição |
+|------------|------|-----------|
+| id | integer | Identificador do idoso a ser atualizado |
+
+### Body
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+## Respostas
+
+### 200 — Atualização realizada com sucesso
+
+```json
+{
+  "nome": "José da Silva",
+  "idade": 68,
+  "peso": 82.5,
+  "id": 1,
+  "altura": 1.75,
+  "senha": "12345678"
+}
+```
+
+### 422 — Idade abaixo do mínimo permitido
+
+```json
+{
+  "detail": [
+    {
+      "type": "greater_than_equal",
+      "loc": [
+        "body",
+        "idade"
+      ],
+      "msg": "Input should be greater than or equal to 60",
+      "input": 50,
+      "ctx": {
+        "ge": 60
+      }
+    }
+  ]
+}
+```
+
+### 422 — Idade acima do máximo permitido
+
+```json
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "idade"
+      ],
+      "msg": "Input should be less than or equal to 130",
+      "input": 140,
+      "ctx": {
+        "le": 130
+      }
+    }
+  ]
+}
+```
+
+### 200 — Idade nula
+
+```json
+{
+  "nome": "José da Silva",
+  "idade": null,
+  "peso": 82.5,
+  "id": 1,
+  "altura": 1.75,
+  "senha": "12345678"
+}
+```
+
+### 200 — Idade válida
+
+```json
+{
+  "nome": "José da Silva",
+  "idade": 80,
+  "peso": 82.5,
+  "id": 1,
+  "altura": 1.75,
+  "senha": "12345678"
+}
+```
