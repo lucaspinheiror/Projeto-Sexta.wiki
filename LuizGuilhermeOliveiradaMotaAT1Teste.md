@@ -1377,6 +1377,8 @@ CT05 - Senhas diferentes                                              | PASS |
 criarIdoso                                                            | PASS |
 5 tests, 5 passed, 0 failed
 ==============================================================================
+```
+
 [log.html](http
 [output.xml](https://github.com/user-attachments/files/28488462/output.xml)
 s://github.com/user-attachments/files/28488459/log.html)
