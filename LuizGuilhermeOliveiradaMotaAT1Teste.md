@@ -491,6 +491,89 @@ Status: Aprovado
 |----------------|-----------|------------|
 | 4 | 4 | 0 |
 
-**Conclusão**
+# 5. MODELAGEM TESTE API 2
 
-Todos os testes executados apresentaram o comportamento esperado. As validações implementadas pelo FastAPI/Pydantic impediram corretamente o cadastro de idosos com dados inválidos, retornando o código HTTP 422 (Unprocessable Entity) e mensagens de erro adequadas para cada cenário testado.
+| Índice | Partição | Descrição | Resultado Esperado |
+|---------|---------|---------|---------|
+| P1 | Idade abaixo do mínimo | Idade menor que 60 anos | Idade inválida |
+| P2 | Idade acima do máximo | Idade maior que 130 anos | Idade inválida |
+| P3 | Idade nula | Idade não informada (null) | Atualizado com sucesso |
+| P4 | Idade válida | Idade entre 60 e 130 anos | Atualizado com sucesso |
+
+## CT01 — PARTIÇÃO P1: IDADE ABAIXO DO MÍNIMO
+
+**Requisição**
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 50,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+**Resultado Esperado**
+
+Idade inválida
+
+---
+
+## CT02 — PARTIÇÃO P2: IDADE ACIMA DO MÁXIMO
+
+**Requisição**
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 140,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+**Resultado Esperado**
+
+Idade inválida
+
+---
+
+## CT03 — PARTIÇÃO P3: IDADE NULA
+
+**Requisição**
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": null,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+**Resultado Esperado**
+
+Atualizado com sucesso
+
+---
+
+## CT04 — PARTIÇÃO P4: IDADE VÁLIDA
+
+**Requisição**
+
+```json
+{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 80,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+```
+
+**Resultado Esperado**
+
+Atualizado com sucesso
