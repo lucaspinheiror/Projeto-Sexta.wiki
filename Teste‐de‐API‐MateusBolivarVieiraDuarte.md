@@ -277,7 +277,7 @@ CT03:
 <img width="574" height="345" alt="image" src="https://github.com/user-attachments/assets/7ff6ee7e-61a3-4f19-ba4a-616db77d33a3" />
 
 
-# 9. Teste de Interface - Modelagem
+# 9. MODELAGEM (TESTE 1)
 
 Técnica utilizada: Tabela de Decisão
 
@@ -469,3 +469,6 @@ Evidências:
 - log.html
 - output.xml
 - screenshots de edição
+
+
+Arquivos de teste da consulta: `consulta.robot e teste_consulta.py`
