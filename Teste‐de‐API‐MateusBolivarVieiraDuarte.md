@@ -279,47 +279,29 @@ CT03:
 
 # 9. MODELAGEM (TESTE 1)
 
-Técnica utilizada: Tabela de Decisão
+Técnica utilizada: Caso de Uso (Fluxo Principal)
 
 Funcionalidade: Cadastro de Idoso + Consulta
 
+| Campo        | Valor               |
+|--------------|--------------------|
+| Nome         | Mateus Vieira       |
+| Idade        | 65                  |
+| Altura       | 175                 |
+| Peso         | 80                  |
+| Médico       | Dr. Carlos          |
+| Hospital     | Santa Luzia         |
+| Horário      | 14:00               |
+| Responsável  | Pedro               |
+| Observação   | Levar exames        |
 
-| Condição / Regra              | CT01 | CT02 | CT03 | CT04 |
-|-----------------------------|------|------|------|------|
-| R1 — Nome preenchido         | S    | N    | S    | S    |
-| R2 — Idade válida            | S    | S    | N    | S    |
-| R3 — Consulta válida         | S    | S    | S    | N    |
-| Resultado esperado           | Sucesso | Nome obrigatório | Idade inválida | Consulta inválida |
-
-
-Casos de Teste Derivados
-
-| Campo  | Valor         |
-|--------|--------------|
-| Nome   | Mateus Vieira |
-| Idade  | 65           |
-| Altura | 175          |
-| Peso   | 80           |
 
 Resultado esperado: Cadastro realizado com sucesso.
 
-CT02 — Nome obrigatório
-
-| Campo | Valor |
-|------|------|
-| Idade | inválida |
-
-Resultado esperado: Idade inválida.
-
-CT04 — Consulta inválida
-
-| Campo | Valor |
-|------|------|
-| Consulta | não preenchida |
-
-Resultado esperado: Consulta inválida.
 
 # 10. IMPLEMENTAÇÃO (TESTE 1)
+
+```robot
 
 *** Settings ***
 Library    SeleniumLibrary
@@ -341,16 +323,10 @@ CT01 - Cadastrar Consulta
     Input Text    id=peso-idoso    80
     Input Text    id=senha-idoso    123456
 
-    Capture Page Screenshot    evidencias/01_formulario_idoso_preenchido.png
-
     Click Element    xpath=//button[contains(.,'Cadastrar')]
-
     Sleep    2s
 
-    Capture Page Screenshot    evidencias/02_tela_principal.png
-
     Click Element    xpath=(//span[normalize-space()='15'])[1]
-
     Click Element    xpath=//button[contains(.,'Adicionar tarefa')]
     Click Element    xpath=//button[contains(.,'Consulta')]
 
@@ -366,21 +342,24 @@ CT01 - Cadastrar Consulta
 
     Sleep    1s
 
-    Capture Page Screenshot    evidencias/03_consulta_cadastrada.png
-
     Page Should Contain    Consulta: Dr. Carlos
 
+*** Keywords ***
+Abrir Navegador
+    Create Directory    evidencias
+    Open Browser    ${URL}    chrome
+    Maximize Browser Window
 
+Fechar Navegador
+    Close Browser
+```
 
 
 # 11. RELATÓRIO (TESTE 1)
 
-| Caso | Resultado Esperado | Resultado Obtido | Status |
-|------|------------------|------------------|--------|
-| CT01 | Sucesso          | Sucesso          | Aprovado |
-| CT02 | Nome obrigatório | Nome obrigatório | Aprovado |
-| CT03 | Idade inválida   | Idade inválida   | Aprovado |
-| CT04 | Consulta inválida | Consulta inválida | Aprovado |
+| Caso | Resultado Esperado                     | Resultado Obtido                      | Status   |
+|------|--------------------------------------|--------------------------------------|----------|
+| CT01 | Consulta cadastrada com sucesso      | Consulta cadastrada com sucesso      | Aprovado |
 
 Evidências:
 
@@ -397,16 +376,15 @@ imagem gerada:
 
 # 12. MODELAGEM (TESTE 2)
 
-Técnica utilizada: Tabela de Decisão
+Técnica utilizada: Caso de Uso (Fluxo Principal)
 
 Funcionalidade: Edição de Consulta
 
-| Condição / Regra        | CT01 | CT02 | CT03 |
-|------------------------|------|------|------|
-| R1 — Consulta existente | S    | S    | S    |
-| R2 — Médico válido      | S    | N    | S    |
-| R3 — Atualização válida | S    | S    | N    |
-| Resultado esperado      | Sucesso | Médico inválido | Falha |
+| Campo       | Valor anterior    | Valor atualizado   |
+|-------------|------------------|--------------------|
+| Médico      | Dr. João Silva   | Dr. Roberto        |
+| Hospital    | Santa Luzia      | Brasília           |
+| Responsável | Pedro            | João               |
 
 Casos de Teste
 
@@ -419,26 +397,11 @@ CT01 — Edição válida
 
 Resultado esperado: Consulta atualizada com sucesso.
 
-CT02 — Médico inválido
-
-| Campo | Valor |
-|------|------|
-| Médico | (vazio) |
-
-Resultado esperado: Médico obrigatório.
-
-CT03 — Falha na atualização
-
-| Campo | Valor |
-|------|------|
-| Dados | inconsistentes |
-
-Resultado esperado: Erro ao atualizar consulta.
-
 # 13. IMPLEMENTAÇÃO (TESTE 2)
 
 CT02 - Editar Consulta
 
+```robot
     Click Element    xpath=//button[contains(.,'Editar')]
 
     Clear Element Text    xpath=//input[@placeholder='Dr. João Silva']
@@ -457,6 +420,8 @@ CT02 - Editar Consulta
 
     Page Should Contain    Consulta: Dr. Roberto
 
+``
+
 # 14. RELATÓRIO (TESTE 2)
 
 Resultados da Execução
@@ -464,8 +429,7 @@ Resultados da Execução
 | Caso | Resultado | Status |
 |------|----------|--------|
 | CT01 | Sucesso  | Aprovado |
-| CT02 | Validação de erro | Aprovado |
-| CT03 | Falha controlada | Aprovado |
+
 
 Evidências: 
 
