@@ -10,3 +10,7 @@
 ### CT01 - PARTIÇÃO P1: ALTURA INVÁLIDA
 ```json
 { "nome": "Antônio Medeiros", "altura": 0, "idade": 74, "peso": 78.0, "senha": "12345678" }
+
+{ "detail": [ { "type": "greater_than", "loc": [ "body", "altura" ], "msg": "Input should be greater than 0", "input": 0, "ctx": { "gt": 0.0 } } ] }
+
+{ "nome": "Antônio Medeiros", "altura": 3.2, "idade": 74, "peso": 78.0, "senha": "12345678" }
