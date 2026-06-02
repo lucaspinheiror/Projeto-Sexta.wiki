@@ -167,6 +167,8 @@ Cadastro De Idoso
 
     Close Browser
 
+## CT02 – Login de Idoso
+
 *** Test Cases ***
 Ir Para Login
     Open Browser    http://localhost:5173    chrome
