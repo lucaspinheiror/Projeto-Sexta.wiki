@@ -441,6 +441,3 @@ imagem gerada:
 
 
 Arquivos de teste da consulta: `consulta.robot e teste_consulta.py`
-
-Arquivos gerados:
-
