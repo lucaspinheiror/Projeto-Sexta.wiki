@@ -32,20 +32,25 @@ Delete Error
   "detail": "Not Found"
 }`
 
-CT03 - 
+CT03 — Partição P3: Deletar ID Válido
+
+Requisição:
 
 DELETE http://127.0.0.1:8000/consulta/deletar/1
 
-consulta excluida com sucesso
+Resultado Esperado:
 
-# 2. API-01-Documentacao-Consulta-Criar
+Consulta excluída com sucesso.
+Status Code: 200.
+CT04 — Partição P4: Listar com Dados
 
-CT04 — Partição P4: Listar com dados
+Requisição:
 
 GET http://127.0.0.1:8000/consulta/listar
 
-```json
-`[
+Retorno Esperado:
+
+[
   {
     "id": 1,
     "idoso_id": 1,
@@ -54,31 +59,30 @@ GET http://127.0.0.1:8000/consulta/listar
     "observacao": "Consulta de rotina",
     "local": "Hospital Central"
   }
-`]
+]
+Retorna lista de consultas.
+Status Code: 200.
+CT05 — Partição P5: Listar sem Dados
 
-CT04 — Partição P4: Listar com dados
-
-GET http://127.0.0.1:8000/consulta/listar
-
-```json
-`[
-  {
-    "id": 1,
-    "idoso_id": 1,
-    "data_consulta": "2026-06-01T10:00:00",
-    "nome_medico": "Carlos Silva",
-    "observacao": "Consulta de rotina",
-    "local": "Hospital Central"
-  }
-`]
-
-Retorna Lista de Consultas
-
-CT05 — Partição P5: Listar sem dados
+Requisição:
 
 GET http://127.0.0.1:8000/consulta/listar
 
-```json
-`[]`
+Retorno Esperado:
 
-Retorna Lista Vazia []
+[]
+Retorna lista vazia.
+Status Code: 200.
+CT06 — Partição P2: Deletar Consulta com ID Nulo/Inexistente
+
+Requisição:
+
+DELETE http://127.0.0.1:8000/consulta/deletar/
+
+Retorno Esperado:
+
+{
+  "detail": "Not Found"
+}
+Recurso não encontrado.
+Status Code: 404.
