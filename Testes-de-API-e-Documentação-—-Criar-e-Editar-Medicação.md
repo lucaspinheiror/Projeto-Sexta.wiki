@@ -1,9 +1,5 @@
 # Documentação Geral de Testes de API — Módulo de Medicação
 
-Este documento centraliza todo o planejamento, documentação, implementação e relatório de execução dos testes de API para os endpoints de criação e edição de medicações, servindo como registro oficial para a Wiki do projeto.
-
----
-
 ## 1. MÓDULO DE CRIAÇÃO: POST /remedio/criar
 
 ### Modelagem de Teste e Particionamento de Equivalência
