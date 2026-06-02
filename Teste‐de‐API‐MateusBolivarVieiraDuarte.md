@@ -366,13 +366,11 @@ Evidências:
 imagem gerada:
 <img width="800" height="400" alt="03_consulta_cadastrada" src="https://github.com/user-attachments/assets/fe702833-f0a0-4700-b0f2-f079e86e0d9c" />
 
+[log.html](https://github.com/user-attachments/files/28488534/log.html)
+[output.xml](https://github.com/user-attachments/files/28488535/output.xml)
+[report.html](https://github.com/user-attachments/files/28488536/report.html)
 
-| Arquivo        | Descrição                     |
-|---------------|-----------------------------|
-| report.html   | Resumo da execução          |
-| log.html      | Log detalhado               |
-| output.xml    | Resultado bruto             |
-| screenshots   | Evidências visuais          |
+
 
 # 12. MODELAGEM (TESTE 2)
 
@@ -436,11 +434,13 @@ Evidências:
 imagem gerada: 
 <img width="800" height="400" alt="04_consulta_editada" src="https://github.com/user-attachments/assets/352b29b3-fe24-46d9-b5cc-bb4c5d575c62" />
 
+[log.html](https://github.com/user-attachments/files/28488524/log.html)
+[output.xml](https://github.com/user-attachments/files/28488526/output.xml)
+[report.html](https://github.com/user-attachments/files/28488527/report.html)
 
-- report.html
-- log.html
-- output.xml
-- screenshots de edição
 
 
 Arquivos de teste da consulta: `consulta.robot e teste_consulta.py`
+
+Arquivos gerados:
+
