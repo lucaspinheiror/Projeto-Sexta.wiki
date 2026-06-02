@@ -119,7 +119,9 @@ Altura nula
 Altura válida
 
 
-# 2. Documentação da API — Cadastro de Idoso
+# 2. Documentação endpoint
+
+Documentação da API — Cadastro de Idoso
 
 Endpoint
 
