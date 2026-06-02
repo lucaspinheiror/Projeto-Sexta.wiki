@@ -23,7 +23,7 @@
   "parentesco": "FILHO",
   "telefone": "11999999999"
 }
-``
+```
 
 **Retorno obtido**
 
@@ -56,7 +56,7 @@
         }
     ]
 }
-``
+```
 
 **Resultado esperado:** Nome inválido
 
@@ -64,7 +64,7 @@
 
 **Requisição**
 
-``
+```
 {
   "idoso_id": 1,
   "nome": "Maria",
@@ -72,11 +72,11 @@
   "parentesco": "FILHO",
   "telefone": "11999999999"
 }
-``
+```
 
 **Retorno obtido**
 
-``
+```
 {
     "detail": [
         {
@@ -105,7 +105,7 @@
         }
     ]
 }
-``
+```
 
 **Resultado esperado**: Idade inválida
 
@@ -114,7 +114,7 @@
 
 **Requisição**
 
-``
+```
 {
   "idoso_id": 1,
   "nome": "Maria",
@@ -122,11 +122,11 @@
   "parentesco": "ALIENIGENA",
   "telefone": "11999999999"
 }
-``
+```
 
 **Resultado obtido**
 
-``
+```
 {
     "detail": [
         {
@@ -143,7 +143,7 @@
         }
     ]
 }
-`` 
+``` 
 
 **Resultado esperado:** Parentesco inválido
 
@@ -151,7 +151,7 @@
 
 ## Endpoint
 
-``POST parente/criar``
+```POST parente/criar```
 
 ## Descrição
 
@@ -163,7 +163,7 @@ Responsável por cadastrar parentes no sistema
 
 ## Body
 
-``
+```
 { 
   "idoso_id": 0, 
   "nome": "", 
@@ -171,24 +171,25 @@ Responsável por cadastrar parentes no sistema
   "parentesco": "pai", 
   "telefone": "123" 
 }
-``
+```
 
 ## Respostas 
 
 **200 - Registrado com sucesso**
 
-``
+```
 { 
   "idoso_id": 1, 
   "nome": "Maria Silva",
   "idade": 40, 
   "parentesco": "filho", 
-  "telefone": "11999999999" }
-``
+  "telefone": "11999999999" 
+}
+```
 
 **422 - Id inválido**
 
-``
+```
 {
     "detail": [
         {
@@ -209,7 +210,7 @@ Responsável por cadastrar parentes no sistema
 
 **422 - Nome inválido**
 
-``
+```
 {
     "detail": [
         {
@@ -226,10 +227,11 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
-``
+```
 
 **422 - Idade inválida**
-``
+
+```
 {
     "detail": [
         {
@@ -246,11 +248,11 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
-``
+```
 
 **422 - Parentesco inválido**
 
-``
+```
 {
     "detail": [
         {
@@ -267,11 +269,11 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
-``
+```
 
 **422 - Telefone inválido**
 
-``
+```
 {
     "detail": [
         {
@@ -288,4 +290,4 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
-``
+```
