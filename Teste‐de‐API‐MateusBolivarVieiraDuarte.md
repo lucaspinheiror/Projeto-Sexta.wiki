@@ -385,7 +385,7 @@ CT01 - Cadastrar Consulta
 Evidências:
 
 imagem gerada:
-<img width="2940" height="1370" alt="03_consulta_cadastrada" src="https://github.com/user-attachments/assets/fe702833-f0a0-4700-b0f2-f079e86e0d9c" />
+<img width="800" height="400" alt="03_consulta_cadastrada" src="https://github.com/user-attachments/assets/fe702833-f0a0-4700-b0f2-f079e86e0d9c" />
 
 
 | Arquivo        | Descrição                     |
@@ -470,7 +470,7 @@ Resultados da Execução
 Evidências: 
 
 imagem gerada: 
-<img width="2940" height="1370" alt="04_consulta_editada" src="https://github.com/user-attachments/assets/352b29b3-fe24-46d9-b5cc-bb4c5d575c62" />
+<img width="800" height="400" alt="04_consulta_editada" src="https://github.com/user-attachments/assets/352b29b3-fe24-46d9-b5cc-bb4c5d575c62" />
 
 
 - report.html
