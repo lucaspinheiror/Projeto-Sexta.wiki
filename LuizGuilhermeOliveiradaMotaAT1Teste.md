@@ -1,143 +1,171 @@
-# 1. MODELAGEM TESTE API 1 
+# 1. MODELAGEM TESTE API 1
 
-`<html><body>
-<!--StartFragment--><html><head></head><body>
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | Altura inválida | Altura menor ou igual a 0 | Altura inválida
-P2 | Altura acima do limite | Altura maior que 3 metros | Altura inválida
-P3 | Altura nula | Altura não informada (null) | Registrado com sucesso
-P4 | Altura válida | Altura maior que 0 e menor ou igual a 3 metros | Registrado com sucesso
+| Índice | Partição | Descrição | Resultado Esperado |
+|---------|---------|---------|---------|
+| P1 | Altura inválida | Altura menor ou igual a 0 | Altura inválida |
+| P2 | Altura acima do limite | Altura maior que 3 metros | Altura inválida |
+| P3 | Altura nula | Altura não informada (null) | Registrado com sucesso |
+| P4 | Altura válida | Altura maior que 0 e menor ou igual a 3 metros | Registrado com sucesso |
 
-</body></html><!--EndFragment-->
-</body>
-</html>`
+CT01 - PARTIÇÃO P1: ALTURA INVÁLIDA
 
-* CT01 - PARTIÇÃO P1: ALTURA INVÁLIDA
+**Requisição**
 
-`{
+```json
+{
   "nome": "José da Silva",
   "altura": 0,
   "idade": 68,
   "peso": 82.5,
   "senha": "12345678"
-}`
+}
+```
 
-`{
-    "detail": [
-        {
-            "type": "greater_than",
-            "loc": [
-                "body",
-                "altura"
-            ],
-            "msg": "Input should be greater than 0",
-            "input": 0,
-            "ctx": {
-                "gt": 0.0
-            }
-        }
-    ]
-}`
+**Retorno Obtido**
 
+```json
+{
+  "detail": [
+    {
+      "type": "greater_than",
+      "loc": [
+        "body",
+        "altura"
+      ],
+      "msg": "Input should be greater than 0",
+      "input": 0,
+      "ctx": {
+        "gt": 0.0
+      }
+    }
+  ]
+}
+```
 
-Altura inválida
+**Resultado Esperado:** Altura inválida
 
-***
+---
 
-* CT02 — Partição P2: Altura acima do limite
+CT02 — PARTIÇÃO P2: ALTURA ACIMA DO LIMITE
 
-`{
+**Requisição**
+
+```json
+{
   "nome": "José da Silva",
   "altura": 3.5,
   "idade": 68,
   "peso": 82.5,
   "senha": "12345678"
-}`
-`{
-    "detail": [
-        {
-            "type": "less_than_equal",
-            "loc": [
-                "body",
-                "altura"
-            ],
-            "msg": "Input should be less than or equal to 3",
-            "input": 3.5,
-            "ctx": {
-                "le": 3.0
-            }
-        }
-    ]
-}`
+}
+```
 
-Altura acima do limite
+**Retorno Obtido**
 
-***
+```json
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "altura"
+      ],
+      "msg": "Input should be less than or equal to 3",
+      "input": 3.5,
+      "ctx": {
+        "le": 3.0
+      }
+    }
+  ]
+}
+```
 
-* CT03 — Partição P3: Altura nula
+**Resultado Esperado:** Altura acima do limite
 
-`{
+---
+
+CT03 — PARTIÇÃO P3: ALTURA NULA
+
+**Requisição**
+
+```json
+{
   "nome": "José da Silva",
   "altura": null,
   "idade": 68,
   "peso": 82.5,
   "senha": "12345678"
-}`
-`{
-    "nome": "José da Silva",
-    "idade": 68,
-    "peso": 82.5,
-    "id": 2,
-    "altura": null,
-    "senha": "12345678"
-}`
+}
+```
 
-Altura nula
+**Retorno Obtido**
 
-***
+```json
+{
+  "nome": "José da Silva",
+  "idade": 68,
+  "peso": 82.5,
+  "id": 2,
+  "altura": null,
+  "senha": "12345678"
+}
+```
 
-* CT04 — Partição P4: Altura válida
+**Resultado Esperado:** Registrado com sucesso
 
-`{
+---
+
+CT04 — PARTIÇÃO P4: ALTURA VÁLIDA
+
+**Requisição**
+
+```json
+{
   "nome": "José da Silva",
   "altura": 2,
   "idade": 80,
   "peso": 82.5,
   "senha": "12345678"
-}`
+}
+```
 
-`{
-    "nome": "José da Silva",
-    "idade": 80,
-    "peso": 82.5,
-    "id": 3,
-    "altura": 2.0,
-    "senha": "12345678"
-}`
+**Retorno Obtido**
 
-Altura válida
+```json
+{
+  "nome": "José da Silva",
+  "idade": 80,
+  "peso": 82.5,
+  "id": 3,
+  "altura": 2.0,
+  "senha": "12345678"
+}
+```
 
+**Resultado Esperado:** Registrado com sucesso
 
-# 2. Documentação endpoint
+# 2. DOCUMENTAÇÃO DO ENDPOINT
 
 Documentação da API — Cadastro de Idoso
 
-Endpoint
+**Endpoint**
 
+```http
 POST /idoso/criar
+```
 
-Descrição
+**Descrição**
 
 Responsável pelo cadastro de idosos no sistema.
 
-Requisição
+**Headers**
 
-Headers
+| Chave | Valor |
+|---------|---------|
+| Content-Type | application/json |
 
-Content-Type: application/json
-
-Body
+**Body**
 
 ```json
 {
@@ -149,9 +177,9 @@ Body
 }
 ```
 
-Respostas
+**Respostas**
 
-201 — Registrado com sucesso
+**200 — Registrado com sucesso**
 
 ```json
 {
@@ -163,226 +191,306 @@ Respostas
 }
 ```
 
-422 — Altura inválida
+**422 — Altura inválida**
 
 ```json
 {
-    "detail": [
-        {
-            "type": "less_than_equal",
-            "loc": [
-                "body",
-                "altura"
-            ],
-            "msg": "Input should be less than or equal to 3",
-            "input": 4,
-            "ctx": {
-                "le": 3.0
-            }
-        }
-    ]
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "altura"
+      ],
+      "msg": "Input should be less than or equal to 3",
+      "input": 4,
+      "ctx": {
+        "le": 3.0
+      }
+    }
+  ]
 }
 ```
 
-422 — Idade inválida
+**422 — Idade inválida**
 
 ```json
 {
-    "detail": [
-        {
-            "type": "less_than_equal",
-            "loc": [
-                "body",
-                "idade"
-            ],
-            "msg": "Input should be less than or equal to 130",
-            "input": 140,
-            "ctx": {
-                "le": 130
-            }
-        }
-    ]
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "idade"
+      ],
+      "msg": "Input should be less than or equal to 130",
+      "input": 140,
+      "ctx": {
+        "le": 130
+      }
+    }
+  ]
 }
 ```
 
-422 — Peso inválido
+**422 — Peso inválido**
 
 ```json
 {
-    "detail": [
-        {
-            "type": "less_than_equal",
-            "loc": [
-                "body",
-                "peso"
-            ],
-            "msg": "Input should be less than or equal to 300",
-            "input": 600,
-            "ctx": {
-                "le": 300.0
-            }
-        }
-    ]
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "peso"
+      ],
+      "msg": "Input should be less than or equal to 300",
+      "input": 600,
+      "ctx": {
+        "le": 300.0
+      }
+    }
+  ]
 }
 ```
 
-422 — Senha inválida
+**422 — Senha inválida**
 
 ```json
 {
-    "detail": [
-        {
-            "type": "string_too_short",
-            "loc": [
-                "body",
-                "senha"
-            ],
-            "msg": "String should have at least 8 characters",
-            "input": "2",
-            "ctx": {
-                "min_length": 8
-            }
-        }
-    ]
+  "detail": [
+    {
+      "type": "string_too_short",
+      "loc": [
+        "body",
+        "senha"
+      ],
+      "msg": "String should have at least 8 characters",
+      "input": "2",
+      "ctx": {
+        "min_length": 8
+      }
+    }
+  ]
 }
 ```
 
-# 3. Implementação no Postman
+# 3. IMPLEMENTAÇÃO NO POSTMAN
 
-<html>
-<body>
+**Objetivo**
 
-<p><strong>Implementação dos Testes da API no Postman</strong></p>
+Validar o funcionamento do endpoint de cadastro de idosos utilizando o Postman, verificando cenários de sucesso e falha por meio de testes automatizados.
 
-<p><strong>Objetivo</strong></p>
-<p>Validar o funcionamento do endpoint de cadastro de idosos utilizando o Postman, verificando cenários de sucesso e falha por meio de testes automatizados.</p>
+**Endpoint Testado**
 
-<p><strong>Endpoint Testado</strong></p>
+```http
+POST http://localhost:8000/idoso/criar
+```
 
-<pre><code>POST http://localhost:8000/idoso/criar
-</code></pre>
-
-<p><strong>Configuração da Requisição</strong></p>
-
-<p><strong>Headers</strong></p>
+**Headers**
 
 | Chave | Valor |
-|--------|--------|
+|---------|---------|
 | Content-Type | application/json |
 
-<p><strong>Autenticação</strong></p>
+**Autenticação**
 
-<p>Não aplicável.</p>
+Não aplicável.
 
-<hr>
+**Caso de Teste 01 — Cadastro com sucesso**
 
-<p><strong>Caso de Teste 01 — Cadastro com sucesso</strong></p>
-
-<p><strong>Body</strong></p>
-
-<pre><code>{
+```json
+{
   "nome": "José da Silva",
   "altura": 1.75,
   "idade": 68,
   "peso": 82.5,
   "senha": "12345678"
 }
-</code></pre>
+```
 
-<p><strong>Script de Teste</strong></p>
-
-<pre><code>pm.test("Status code deve ser 200", function () {
+```javascript
+pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
-</code></pre>
+```
 
-<hr>
+**Caso de Teste 02 — Altura inválida**
 
-<p><strong>Caso de Teste 02 — Altura inválida</strong></p>
-
-<p><strong>Body</strong></p>
-
-<pre><code>{
-  "nome": "José da Silva",
-  "altura": 0,
-  "idade": 68,
-  "peso": 82.5,
-  "senha": "12345678"
+```json
+{
+    "nome": "José da Silva",
+    "altura": 0,
+    "idade": 68,
+    "peso": 82.5,
+    "senha": "12345678"
 }
-</code></pre>
+```
 
-<p><strong>Script de Teste</strong></p>
-
-<pre><code>pm.test("Status code deve ser 422", function () {
+```javascript
+pm.test("Status code deve ser 422", function () {
     pm.response.to.have.status(422);
 });
-</code></pre>
+```
 
-<hr>
+**Caso de Teste 03 — Altura acima do limite**
 
-<p><strong>Caso de Teste 03 — Altura acima do limite</strong></p>
-
-<p><strong>Body</strong></p>
-
-<pre><code>{
-  "nome": "José da Silva",
-  "altura": 3.5,
-  "idade": 68,
-  "peso": 82.5,
-  "senha": "12345678"
+```json
+{
+    "nome": "José da Silva",
+    "altura": 3.5,
+    "idade": 68,
+    "peso": 82.5,
+    "senha": "12345678"
 }
-</code></pre>
 
-<p><strong>Script de Teste</strong></p>
+```
 
-<pre><code>pm.test("Status code deve ser 422", function () {
+```javascript
+pm.test("Status code deve ser 422", function () {
     pm.response.to.have.status(422);
 });
-</code></pre>
+```
 
-<hr>
+**Caso de Teste 04 — Senha inválida**
 
-<p><strong>Caso de Teste 04 — Senha inválida</strong></p>
+```json
+{
+    "nome": "José da Silva",
+    "altura": 1.75,
+    "idade": 68,
+    "peso": 82.5,
+    "senha": "123"
+}
 
-<p><strong>Body</strong></p>
+```
 
-<pre><code>{
+```javascript
+pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+```
+
+**Caso de Teste 05 — Idade inválida**
+
+```json
+{
+    "nome": "José da Silva",
+    "altura": 1.75,
+    "idade": 50,
+    "peso": 82.5,
+    "senha": "12345678"
+}
+
+```
+
+```javascript
+pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+```
+
+# 4. RELATÓRIO DE TESTE
+
+Link do relatório:
+
+https://luize-software-2438826.postman.co/workspace/Luiz-Guilherme-Oliveira-da-Mota~74008ddd-16d5-4e0a-8c91-ec98a242c242/run/50828544-78120c1c-a1de-4fc4-ba0a-c26a5efdbd91?action=share&creator=50828544&ctx=documentation
+
+# RELATÓRIO DE EXECUÇÃO DE TESTES — API DE CADASTRO DE IDOSO
+
+**Endpoint testado**
+
+```http
+POST /idoso/criar
+```
+
+**Ambiente de testes**
+
+- Ferramenta: Postman
+- Ambiente: Local (localhost)
+- Base URL: http://localhost:8000
+- Data de execução: 01/06/2026
+
+**CT01 — Cadastro com dados válidos**
+
+Resultado esperado: 200 — Cadastro realizado com sucesso
+
+Resultado obtido: 200 — Cadastro realizado com sucesso
+
+Status: Aprovado
+
+```json
+{
   "nome": "José da Silva",
+  "idade": 68,
+  "peso": 82.5,
+  "id": 9,
   "altura": 1.75,
-  "idade": 68,
-  "peso": 82.5,
-  "senha": "123"
-}
-</code></pre>
-
-<p><strong>Script de Teste</strong></p>
-
-<pre><code>pm.test("Status code deve ser 422", function () {
-    pm.response.to.have.status(422);
-});
-</code></pre>
-
-<hr>
-
-<p><strong>Caso de Teste 05 — Idade inválida</strong></p>
-
-<p><strong>Body</strong></p>
-
-<pre><code>{
-  "nome": "José da Silva",
-  "altura": 1.75,
-  "idade": 50,
-  "peso": 82.5,
   "senha": "12345678"
 }
-</code></pre>
+```
 
-<p><strong>Script de Teste</strong></p>
+**CT02 — Altura inválida (valor igual a 0)**
 
-<pre><code>pm.test("Status code deve ser 422", function () {
-    pm.response.to.have.status(422);
-});
-</code></pre>
+Resultado esperado: 422 — Erro de validação
 
-</body>
-</html>
+Resultado obtido: 422 — Erro de validação
+
+Status: Aprovado
+
+```json
+{
+  "detail": [
+    {
+      "type": "greater_than",
+      "loc": [
+        "body",
+        "altura"
+      ],
+      "msg": "Input should be greater than 0",
+      "input": 0,
+      "ctx": {
+        "gt": 0.0
+      }
+    }
+  ]
+}
+```
+
+**CT03 — Altura acima do limite permitido**
+
+Resultado esperado: 422 — Erro de validação
+
+Resultado obtido: 422 — Erro de validação
+
+Status: Aprovado
+
+```json
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "altura"
+      ],
+      "msg": "Input should be less than or equal to 3",
+      "input": 3.5,
+      "ctx": {
+        "le": 3.0
+      }
+    }
+  ]
+}
+
+```
+
+**Resumo dos Resultados**
+
+| Total de Testes | Aprovados | Reprovados |
+|----------------|-----------|------------|
+| 4 | 4 | 0 |
+
+**Conclusão**
+
+Todos os testes executados apresentaram o comportamento esperado. As validações implementadas pelo FastAPI/Pydantic impediram corretamente o cadastro de idosos com dados inválidos, retornando o código HTTP 422 (Unprocessable Entity) e mensagens de erro adequadas para cada cenário testado.
