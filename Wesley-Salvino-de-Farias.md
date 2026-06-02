@@ -1,14 +1,3 @@
-# DOCUMENTAÇÃO DE TESTES — AGENDA DO IDOSO
- 
----
- 
-# PARTE I — TESTES DE API
- 
----
- 
-# TESTES — API DE CONSULTA
- 
----
  
 # 1. MODELAGEM TESTE API — POST /consulta/criar
  
