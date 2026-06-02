@@ -700,3 +700,347 @@ Respostas
   "senha": "12345678"
 }
 ```
+
+# 7. Implementação no Postman 
+
+# 3. IMPLEMENTAÇÃO NO POSTMAN
+
+
+
+## Objetivo
+
+
+
+Validar o funcionamento do endpoint de edição de idosos utilizando o Postman, verificando cenários de sucesso e falha relacionados à validação do campo **idade**.
+
+
+
+## Endpoint Testado
+
+
+
+```http
+
+PUT http://127.0.0.1:8000/idoso/editar/1
+
+```
+
+
+
+## Configuração da Requisição
+
+
+
+### Headers
+
+
+
+| Chave | Valor |
+
+|---------|---------|
+
+| Content-Type | application/json |
+
+
+
+### Autenticação
+
+
+
+Não aplicável.
+
+
+
+---
+
+
+
+## Caso de Teste 01 — Idade válida
+
+
+
+### Body (Request)
+
+
+
+```json
+
+{
+
+  "nome": "José da Silva",
+
+  "altura": 1.75,
+
+  "idade": 68,
+
+  "peso": 82.5,
+
+  "senha": "12345678"
+
+}
+
+```
+
+
+
+### Testes (Postman - Tests)
+
+
+
+```javascript
+
+pm.test("Status code deve ser 200", function () {
+
+    pm.response.to.have.status(200);
+
+});
+
+
+
+pm.test("Idade atualizada com sucesso", function () {
+
+    var json = pm.response.json();
+
+    pm.expect(json.idade).to.eql(68);
+
+});
+
+```
+
+<img width="1086" height="575" alt="image" src="https://github.com/user-attachments/assets/1c7a48a6-12c6-4d01-8a6a-0d3715ed684e" />
+
+
+---
+
+
+
+## Caso de Teste 02 — Idade abaixo do mínimo permitido
+
+
+
+### Body (Request)
+
+
+
+```json
+
+{
+
+  "nome": "José da Silva",
+
+  "altura": 1.75,
+
+  "idade": 50,
+
+  "peso": 82.5,
+
+  "senha": "12345678"
+
+}
+
+```
+
+
+
+### Testes (Postman - Tests)
+
+
+
+```javascript
+
+pm.test("Status code deve ser 422", function () {
+
+    pm.response.to.have.status(422);
+
+});
+
+
+
+pm.test("Mensagem de erro de idade mínima", function () {
+
+    var json = pm.response.json();
+
+    pm.expect(json.detail[0].msg).to.eql("Input should be greater than or equal to 60");
+
+});
+
+```
+
+<img width="1086" height="630" alt="image" src="https://github.com/user-attachments/assets/4e18fe3d-8648-4108-a03a-cbb0eba1d8ea" />
+
+
+---
+
+
+
+## Caso de Teste 03 — Idade acima do limite permitido
+
+
+
+### Body (Request)
+
+
+
+```json
+
+{
+
+  "nome": "José da Silva",
+
+  "altura": 1.75,
+
+  "idade": 140,
+
+  "peso": 82.5,
+
+  "senha": "12345678"
+
+}
+
+```
+
+
+
+### Testes (Postman - Tests)
+
+
+
+```javascript
+
+pm.test("Status code deve ser 422", function () {
+
+    pm.response.to.have.status(422);
+
+});
+
+
+
+pm.test("Mensagem de erro de idade máxima", function () {
+
+    var json = pm.response.json();
+
+    pm.expect(json.detail[0].msg).to.eql("Input should be less than or equal to 130");
+
+});
+
+```
+
+<img width="1092" height="633" alt="image" src="https://github.com/user-attachments/assets/048b3e9f-7b9b-462c-ba2f-635ca67839e9" />
+
+
+---
+
+
+
+## Caso de Teste 04 — Idade nula
+
+
+
+### Body (Request)
+
+
+
+```json
+
+{
+
+  "nome": "José da Silva",
+
+  "altura": 1.75,
+
+  "idade": null,
+
+  "peso": 82.5,
+
+  "senha": "12345678"
+
+}
+
+```
+
+
+
+### Testes (Postman - Tests)
+
+
+
+```javascript
+
+pm.test("Status code deve ser 200", function () {
+
+    pm.response.to.have.status(200);
+
+});
+
+
+
+pm.test("Idade nula aceita", function () {
+
+    var json = pm.response.json();
+
+    pm.expect(json.idade).to.eql(null);
+
+});
+
+```
+
+<img width="1095" height="629" alt="image" src="https://github.com/user-attachments/assets/af06cf79-7603-4707-a0c9-c56cdc912305" />
+
+
+---
+
+
+
+## Caso de Teste 05 — Idade no limite máximo válido
+
+
+
+### Body (Request)
+
+
+
+```json
+
+{
+
+  "nome": "José da Silva",
+
+  "altura": 1.75,
+
+  "idade": 130,
+
+  "peso": 82.5,
+
+  "senha": "12345678"
+
+}
+
+```
+
+
+
+### Testes (Postman - Tests)
+
+
+
+```javascript
+
+pm.test("Status code deve ser 200", function () {
+
+    pm.response.to.have.status(200);
+
+});
+
+
+
+pm.test("Idade máxima válida aceita", function () {
+
+    var json = pm.response.json();
+
+    pm.expect(json.idade).to.eql(130);
+
+});
+
+```
+<img width="1094" height="653" alt="image" src="https://github.com/user-attachments/assets/0c0ba046-a69c-4629-8ba9-4dc7ac488498" />
+
