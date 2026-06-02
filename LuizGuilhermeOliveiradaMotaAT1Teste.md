@@ -500,7 +500,7 @@ Status: Aprovado
 | P3 | Idade nula | Idade não informada (null) | Atualizado com sucesso |
 | P4 | Idade válida | Idade entre 60 e 130 anos | Atualizado com sucesso |
 
-## CT01 — PARTIÇÃO P1: IDADE ABAIXO DO MÍNIMO
+CT01 — PARTIÇÃO P1: IDADE ABAIXO DO MÍNIMO
 
 **Requisição**
 
@@ -520,7 +520,7 @@ Idade inválida
 
 ---
 
-## CT02 — PARTIÇÃO P2: IDADE ACIMA DO MÁXIMO
+CT02 — PARTIÇÃO P2: IDADE ACIMA DO MÁXIMO
 
 **Requisição**
 
@@ -540,7 +540,7 @@ Idade inválida
 
 ---
 
-## CT03 — PARTIÇÃO P3: IDADE NULA
+CT03 — PARTIÇÃO P3: IDADE NULA
 
 **Requisição**
 
@@ -560,7 +560,7 @@ Atualizado com sucesso
 
 ---
 
-## CT04 — PARTIÇÃO P4: IDADE VÁLIDA
+CT04 — PARTIÇÃO P4: IDADE VÁLIDA
 
 **Requisição**
 
