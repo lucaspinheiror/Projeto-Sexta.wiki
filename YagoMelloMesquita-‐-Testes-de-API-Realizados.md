@@ -364,19 +364,11 @@ Cadastrar Vazio E Excluir Tarefa
 
 ### Evidência 01
 
-Tela inicial antes do cadastro.
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aac29264-6cb0-4afc-a901-b2d49b8020b5" />
 
 ### Evidência 02
 
-Agenda do idoso carregada.
-
-### Evidência 03
-
-Dia 5 selecionado.
-
-### Evidência 04
-
-Tarefa excluída após confirmação.
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/be12c713-fbac-4f9d-b68e-d6bfab2d84ea" />
 
 ---
 
@@ -417,10 +409,12 @@ Library    SeleniumLibrary
 *** Test Cases ***
 
     # Clica em Excluir
-    <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aac29264-6cb0-4afc-a901-b2d49b8020b5" />
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aac29264-6cb0-4afc-a901-b2d49b8020b5" />
 
     # Confirma o alerta nativo do navegador
-    <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/be12c713-fbac-4f9d-b68e-d6bfab2d84ea" />
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/be12c713-fbac-4f9d-b68e-d6bfab2d84ea" />
 
 # 14. Relatório do Segundo Teste de Interface de Usuário
 
