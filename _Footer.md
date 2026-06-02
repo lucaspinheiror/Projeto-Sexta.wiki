@@ -166,3 +166,30 @@ Cadastro De Idoso
     Location Should Contain    tela-principal
 
     Close Browser
+
+## CT01 – Login de Idoso
+
+*** Test Cases ***
+Login Usuario
+    Open Browser    http://localhost:5173/login    chrome
+
+    Input Text    id=Nome     João
+    Input Text    id=Senha    123456
+
+    Click Button    Login
+
+    Location Should Contain    tela-principal
+
+    Close Browser
+
+## CT01 – Voltar Cadastro
+
+*** Test Cases ***
+Voltar Cadastro
+    Open Browser    http://localhost:5173/login    chrome
+
+    Click Element    xpath=//*[contains(text(),'Não é cadastrado?')]
+
+    Location Should Be    http://localhost:5173/
+
+    Close Browser
