@@ -119,7 +119,7 @@
   "idoso_id": 1,
   "nome": "Maria",
   "idade": 40,
-  "parentesco": "ALIENIGENA",
+  "parentesco": "Bisneto",
   "telefone": "11999999999"
 }
 ```
@@ -206,7 +206,7 @@ Responsável por cadastrar parentes no sistema
         }
      ]
 }
-``
+```
 
 **422 - Nome inválido**
 
