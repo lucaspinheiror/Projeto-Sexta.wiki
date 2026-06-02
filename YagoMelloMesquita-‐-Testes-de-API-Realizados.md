@@ -294,45 +294,61 @@ Pré-condição: não existem consultas cadastradas.
 
 ## Funcionalidade Testada
 
-Listagem de Consultas
+Cadastro sem preenchimento de dados e exclusão de tarefa.
 
 ## Técnica de Teste Aplicada
 
-Partição de Equivalência
+Partição de Equivalência.
 
 ## Casos de Teste
 
-### CT01 - Existem consultas cadastradas
+### CT01 - Cadastrar sem preencher campos
 
-Resultado esperado: exibir lista de consultas.
+Resultado esperado: sistema permite acesso à agenda.
 
-### CT02 - Não existem consultas cadastradas
+### CT02 - Excluir tarefa existente
 
-Resultado esperado: exibir lista vazia.
+Resultado esperado: tarefa removida após confirmação.
 
 ---
 
 # 10. Implementação do Primeiro Teste de Interface de Usuário
 
-## Ferramenta Utilizada
+## Ferramentas Utilizadas
 
-Robot Framework + Selenium
+- Robot Framework
+- SeleniumLibrary
 
-## Script de Teste
+## Script Implementado
 
-```robot
+### Fluxo Executado
+
+*** Settings ***
+Library    SeleniumLibrary
+
 *** Test Cases ***
-Listar Consultas Com Dados
-    Open Browser    http://localhost:3000/consultas    chrome
-    Page Should Contain    Carlos Silva
-    Close Browser
+Cadastrar Vazio E Excluir Tarefa
 
-Listar Consultas Sem Dados
-    Open Browser    http://localhost:3000/consultas    chrome
-    Page Should Contain    Nenhuma consulta encontrada
-    Close Browser
-```
+    Open Browser    http://localhost:5173    chrome
+    Maximize Browser Window
 
+    # Clica em Cadastrar sem preencher nada
+    Click Button    xpath=//button[contains(.,'Cadastrar')]
+
+    # Aguarda a tela da agenda carregar
+    Wait Until Page Contains    Agenda do Idoso    10s
+
+    # Clica no dia 5
+    Click Element    xpath=//div[normalize-space()='5']
+
+    # Aguarda o painel lateral abrir
+    Wait Until Element Is Visible    xpath=//button[contains(.,'Excluir')]    10s
+
+    # Clica em Excluir
+    Click Button    xpath=//button[contains(.,'Excluir')]
+
+    # Confirma o alerta nativo do navegador
+    Handle Alert    ACCEPT
 ---
 
 # 11. Relatório do Primeiro Teste de Interface de Usuário
@@ -346,13 +362,21 @@ Listar Consultas Sem Dados
 
 ## Evidências
 
-### CT01
+### Evidência 01
 
-A tela exibiu corretamente a consulta cadastrada.
+Tela inicial antes do cadastro.
 
-### CT02
+### Evidência 02
 
-A tela exibiu corretamente a mensagem de lista vazia.
+Agenda do idoso carregada.
+
+### Evidência 03
+
+Dia 5 selecionado.
+
+### Evidência 04
+
+Tarefa excluída após confirmação.
 
 ---
 
@@ -360,48 +384,43 @@ A tela exibiu corretamente a mensagem de lista vazia.
 
 ## Funcionalidade Testada
 
-Exclusão de Consulta
+Exclusão de tarefa utilizando Selenium WebDriver.
 
 ## Técnica de Teste Aplicada
 
-Partição de Equivalência
+Partição de Equivalência.
 
 ## Casos de Teste
 
-### CT03 - Excluir consulta existente
+### CT03 - Acessar agenda sem preencher formulário
 
-Resultado esperado: consulta removida da lista.
+Resultado esperado: agenda exibida.
 
-### CT04 - Excluir consulta inexistente
+### CT04 - Excluir tarefa existente
 
-Resultado esperado: exibir mensagem de erro.
+Resultado esperado: exclusão realizada após confirmação do alerta.
 
 ---
 
 # 13. Implementação do Segundo Teste de Interface de Usuário
 
-## Ferramenta Utilizada
+## Ferramentas Utilizadas
 
-Robot Framework + Selenium
+- Python
+- Selenium WebDriver
 
-## Script de Teste
+## Script Implementado
 
-```robot
+*** Settings ***
+Library    SeleniumLibrary
+
 *** Test Cases ***
-Excluir Consulta Existente
-    Open Browser    http://localhost:3000/consultas    chrome
-    Click Button    excluir-consulta
-    Page Should Not Contain    Carlos Silva
-    Close Browser
 
-Excluir Consulta Inexistente
-    Open Browser    http://localhost:3000/consultas    chrome
-    Go To    http://localhost:3000/consultas/999
-    Page Should Contain    Erro ao excluir consulta
-    Close Browser
-```
+    # Clica em Excluir
+    <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aac29264-6cb0-4afc-a901-b2d49b8020b5" />
 
----
+    # Confirma o alerta nativo do navegador
+    <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/be12c713-fbac-4f9d-b68e-d6bfab2d84ea" />
 
 # 14. Relatório do Segundo Teste de Interface de Usuário
 
@@ -414,10 +433,10 @@ Excluir Consulta Inexistente
 
 ## Evidências
 
-### CT03
+### Evidência 01
 
-A consulta foi removida da listagem após a exclusão.
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/aac29264-6cb0-4afc-a901-b2d49b8020b5" />
 
-### CT04
+### Evidência 02
 
-A interface apresentou mensagem de erro ao tentar excluir uma consulta inexistente.
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/be12c713-fbac-4f9d-b68e-d6bfab2d84ea" />
