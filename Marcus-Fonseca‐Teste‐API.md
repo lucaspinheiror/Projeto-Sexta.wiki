@@ -1,14 +1,13 @@
-<html>
-<body>
-<!--StartFragment--><h1 data-section-id="1dw3ruq" data-start="306" data-end="332">1. MODELAGEM TESTE API 1</h1>
-<h2 data-section-id="190x0c0" data-start="334" data-end="358">Exclusão de Medicação</h2>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Índice | Partição | Descrição | Resultado Esperado
--- | -- | -- | --
-P1 | ID válido | Remédio existente | Remédio excluído com sucesso
-P2 | ID inexistente | Remédio não cadastrado | Erro ao excluir
-P3 | ID negativo | ID menor que zero | Erro de validação
-P4 | ID nulo | ID não informado | Erro de rota
+# 1. MODELAGEM TESTE API 1
+
+## Exclusão de Medicação
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|---------|---------|---------|---------|
+| P1 | ID válido | Remédio existente | Remédio excluído com sucesso |
+| P2 | ID inexistente | Remédio não cadastrado | Erro ao excluir |
+| P3 | ID negativo | ID menor que zero | Erro de validação |
+| P4 | ID nulo | ID não informado | Erro de rota |
 
 </div></div><!--EndFragment-->
 </body>
