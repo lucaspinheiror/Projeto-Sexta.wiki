@@ -1333,4 +1333,49 @@ Fechar Navegador
 
 # 11
 
-<img width="1264" height="576" alt="image" src="https://github.com/user-attachments/assets/bc564f41-1253-4442-a52b-c522fd475787" />
+Relatório de Execução – Robot Framework
+
+Ambiente de Testes
+
+| Item | Valor |
+|------|------|
+| Ferramenta | Robot Framework |
+| Biblioteca | SeleniumLibrary |
+| Navegador | Google Chrome |
+| Ambiente | Localhost |
+| URL | http://localhost:3000/cadastro |
+| Data de execução | 01/06/2026 |
+
+---
+
+Resultados dos Casos de Teste
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|------|------|------|------|
+| CT01 — Cadastro válido | Cadastro realizado com sucesso | Cadastro realizado com sucesso | ✅ Aprovado |
+| CT02 — Nome obrigatório | Nome obrigatório | Nome obrigatório | ✅ Aprovado |
+| CT03 — Email inválido | Email inválido | Email inválido | ✅ Aprovado |
+| CT04 — Senha inválida | Senha inválida | Senha inválida | ✅ Aprovado |
+| CT05 — Senhas diferentes | Senhas diferentes | Senhas diferentes | ✅ Aprovado |
+
+---
+
+Resultado da Execução do Robot Framework
+
+```text
+==============================================================================
+criarIdoso                                                                    
+==============================================================================
+CT01 - Cadastrar Idoso                                                | PASS |
+------------------------------------------------------------------------------
+CT02 - Nome obrigatório                                               | PASS |
+------------------------------------------------------------------------------
+CT03 - Email inválido                                                 | PASS |
+------------------------------------------------------------------------------
+CT04 - Senha inválida                                                 | PASS |
+------------------------------------------------------------------------------
+CT05 - Senhas diferentes                                              | PASS |
+------------------------------------------------------------------------------
+criarIdoso                                                            | PASS |
+5 tests, 5 passed, 0 failed
+==============================================================================
