@@ -1290,3 +1290,47 @@ CT05 — Senhas diferentes
 
 **Resultado esperado:**  
 Senhas diferentes.
+
+# 10 Implementação — Robot Framework com SeleniumLibrary
+
+`*** Settings ***
+Library    SeleniumLibrary
+
+Suite Setup       Abrir Navegador
+Suite Teardown    Fechar Navegador
+
+*** Variables ***
+${URL}    http://localhost:5173/
+
+*** Test Cases ***
+
+CT01 - Cadastrar Idoso
+
+    Wait Until Element Is Visible    id=nome-idoso    10s
+
+    Input Text    id=nome-idoso      José da Silva
+    Input Text    id=idade-idoso     68
+    Input Text    id=altura-idoso    2
+    Input Text    id=peso-idoso      82
+    Input Text    id=senha-idoso     12345678
+
+    Click Button    xpath=//button[contains(.,'Cadastrar')]
+
+    # valida apenas fluxo real
+    Wait Until Location Contains    tela-principal    10s
+
+
+*** Keywords ***
+
+Abrir Navegador
+    Open Browser    ${URL}    chrome
+    Maximize Browser Window
+    Go To    ${URL}
+    Set Selenium Timeout    15s
+
+Fechar Navegador
+    Close Browser`
+
+# 11
+
+<img width="1264" height="576" alt="image" src="https://github.com/user-attachments/assets/bc564f41-1253-4442-a52b-c522fd475787" />
