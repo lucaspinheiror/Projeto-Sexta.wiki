@@ -18,3 +18,20 @@ P8 | observacao nula | observacao não informada (null) | Registrado com sucesso
 </body></html><!--EndFragment-->
 </body>
 </html>
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>TESTES DE INTERFACE — AGENDA DO IDOSO</h1>
+<hr>
+<h2>Telas Identificadas</h2>
+
+Tela | Rota | Componente
+-- | -- | --
+Cadastro de Idoso | / | CadastroIdoso.jsx
+Login | /login | Login.jsx
+Cadastro de Familiar | /cadastro-parente | CadastroParente.jsx
+Tela Principal (Calendário) | /tela-principal | TelaPrincipal.jsx
+
+</body></html><!--EndFragment-->
+</body>
+</html>
