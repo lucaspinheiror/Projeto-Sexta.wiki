@@ -1386,12 +1386,70 @@ s://github.com/user-attachments/files/28488459/log.html)
 
 # 12. Modelagem de Teste Web — Tabela de Decisão 2 teste
 
-| Índice | Partição | Descrição | Resultado Esperado |
-|---------|---------|---------|---------|
-| P1 | Altura inválida | Altura menor ou igual a 0 | Altura inválida |
-| P2 | Altura acima do limite | Altura maior que 3 metros | Altura inválida |
-| P3 | Altura nula | Altura não informada (null) | Registrado com sucesso |
-| P4 | Altura válida | Altura maior que 0 e menor ou igual a 3 metros | Registrado com sucesso |
+**Técnica: Tabela de Decisão**
+
+---
+
+## 📊 Tabela de Decisão
+
+| Condição / Regra | CT01 | CT02 | CT03 | CT04 |
+|------------------|------|------|------|------|
+| R1 — Nome preenchido | S | N | S | S |
+| R2 — Senha preenchida | S | S | N | S |
+| R3 — Credenciais válidas | S | S | S | N |
+| Resultado esperado | Login realizado | Nome obrigatório | Senha obrigatória | Credenciais inválidas |
+
+---
+
+## 🧪 Casos de Teste Derivados da Tabela de Decisão
+
+---
+
+### CT01 — Login válido
+
+**Campo | Valor**
+
+- Nome: José da Silva  
+- Senha: 12345678  
+
+**Resultado esperado:**  
+Login realizado com sucesso (redireciona para tela principal)
+
+---
+
+### CT02 — Nome obrigatório
+
+**Campo | Valor**
+
+- Nome: (vazio)  
+- Senha: 12345678  
+
+**Resultado esperado:**  
+Mensagem: Nome obrigatório
+
+---
+
+### CT03 — Senha obrigatória
+
+**Campo | Valor**
+
+- Nome: José da Silva  
+- Senha: (vazio)  
+
+**Resultado esperado:**  
+Mensagem: Senha obrigatória
+
+---
+
+### CT04 — Credenciais inválidas
+
+**Campo | Valor**
+
+- Nome: UsuarioInexistente  
+- Senha: 000000  
+
+**Resultado esperado:**  
+Mensagem: Credenciais inválidas
 
 # 13.  Implementação — Robot Framework com SeleniumLibrary 2 teste
 
