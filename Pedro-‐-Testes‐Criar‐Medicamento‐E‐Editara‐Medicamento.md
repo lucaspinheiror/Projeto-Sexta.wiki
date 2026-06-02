@@ -1,4 +1,6 @@
-# Documentação Geral de Testes de API — Módulo de Medicação
+# Documentação Geral de Testes — Módulo de Medicação
+
+Este documento centraliza todo o planejamento, documentação, implementação e relatório de execução dos testes de API e de Interface de Usuário (UI) para as funcionalidades de gerenciamento de medicações, servindo como registro oficial para a Wiki do projeto.
 
 ---
 
@@ -81,3 +83,24 @@ CT-002-Edição
 CT-003-Edição
 <img width="1429" height="259" alt="Captura de tela 2026-06-01 231133" src="https://github.com/user-attachments/assets/6eb5b04b-9c76-40b8-92f9-7bf280dd1cc0" />
 <img width="1437" height="134" alt="Captura de tela 2026-06-01 231139" src="https://github.com/user-attachments/assets/830decd9-9082-4274-bd45-c2a015d4f6f5" />
+
+---
+
+## 3. MÓDULO DE INTERFACE DE USUÁRIO (UI)
+
+### Modelagem de Teste de Interface (Particionamento de Equivalência)
+O objetivo desta etapa é validar o comportamento visual e as restrições de preenchimento dos campos do formulário na tela de cadastro de novos medicamentos na interface do sistema.
+
+| Índice | Cenário de UI | Ação do Usuário | Comportamento Esperado da Tela |
+| :--- | :--- | :--- | :--- |
+| **UI01** | Validação de Campo Vazio | Deixar o campo "Nome do Medicamento" em branco e clicar em "Salvar" | Exibir mensagem de alerta em vermelho abaixo do campo: *"O nome do medicamento é obrigatório"* |
+| **UI02** | Fluxo Completo de Sucesso | Preencher todos os campos corretamente e clicar em "Salvar" | Exibir modal de sucesso *"Medicamento cadastrado com sucesso!"* e limpar o formulário |
+
+### Relatório de Execução e Evidências (Interface de Usuário)
+Os cenários de interface foram executados manualmente no ambiente de homologação front-end. O comportamento do sistema condiz exatamente com os requisitos de usabilidade e tratamento de erros visuais definidos no projeto. Status geral: **Aprovado**.
+
+UI-01-Campo_Vazio
+<img width="1413" height="466" alt="Captura de tela erro interface" src="https://github.com/user-attachments/assets/dbff22e1-e929-41b4-96f1-2b8ca0120afd" />
+
+UI-02-Cadastro_Sucesso
+<img width="1421" height="253" alt="Captura de tela sucesso interface" src="https://github.com/user-attachments/assets/74f2dea8-9773-4431-bfc4-ccab56823d17" />
