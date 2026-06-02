@@ -1453,19 +1453,106 @@ Mensagem: Credenciais inválidas
 
 # 13.  Implementação — Robot Framework com SeleniumLibrary 2 teste
 
-| Índice | Partição | Descrição | Resultado Esperado |
-|---------|---------|---------|---------|
-| P1 | Altura inválida | Altura menor ou igual a 0 | Altura inválida |
-| P2 | Altura acima do limite | Altura maior que 3 metros | Altura inválida |
-| P3 | Altura nula | Altura não informada (null) | Registrado com sucesso |
-| P4 | Altura válida | Altura maior que 0 e menor ou igual a 3 metros | Registrado com sucesso |
+`*** Settings ***
+Library    SeleniumLibrary
+
+Suite Setup       Abrir Navegador
+Suite Teardown    Close All Browsers
+
+*** Variables ***
+${URL}    http://localhost:5173/login
+
+
+*** Test Cases ***
+
+CT01 - Login válido
+    Ir Para Login
+
+    Input Text    id=Nome     José da Silva
+    Input Text    id=Senha    12345678
+
+    Click Button    xpath=//button[contains(.,'Login')]
+
+    Wait Until Location Contains    tela-principal    10s
+
+
+CT02 - Nome obrigatório
+    Ir Para Login
+
+    Input Text    id=Senha    12345678
+
+    Click Button    xpath=//button[contains(.,'Login')]
+
+    Page Should Contain    Nome obrigatório
+
+
+CT03 - Senha obrigatória
+    Ir Para Login
+
+    Input Text    id=Nome     José da Silva
+
+    Click Button    xpath=//button[contains(.,'Login')]
+
+    Page Should Contain    Senha obrigatória
+
+
+CT04 - Credenciais inválidas
+    Ir Para Login
+
+    Input Text    id=Nome     UsuarioInexistente
+    Input Text    id=Senha    000000
+
+    Click Button    xpath=//button[contains(.,'Login')]
+
+    Page Should Contain    Credenciais inválidas
+
+
+*** Keywords ***
+
+Abrir Navegador
+    Open Browser    ${URL}    chrome
+    Maximize Browser Window
+    Set Selenium Timeout    15s
+
+Ir Para Login
+    Go To    ${URL}
+    Wait Until Element Is Visible    id=Nome    10s
+
+Close All Browsers
+    Close All Browsers`
 
 
 # 14. Resultados da Execução 2 teste
 
-| Índice | Partição | Descrição | Resultado Esperado |
-|---------|---------|---------|---------|
-| P1 | Altura inválida | Altura menor ou igual a 0 | Altura inválida |
-| P2 | Altura acima do limite | Altura maior que 3 metros | Altura inválida |
-| P3 | Altura nula | Altura não informada (null) | Registrado com sucesso |
-| P4 | Altura válida | Altura maior que 0 e menor ou igual a 3 metros | Registrado com sucesso |
+>> python -m robot tests/login.robot
+==============================================================================
+Login                                                                         
+==============================================================================
+CT01 - Login válido                                                   | PASS |
+------------------------------------------------------------------------------
+CT02 - Nome obrigatório                                               | FAIL |
+Element 'id=Nome' not visible after 10 seconds.
+------------------------------------------------------------------------------
+CT03 - Senha obrigatória                                              | FAIL |
+Element 'id=Nome' not visible after 10 seconds.
+------------------------------------------------------------------------------
+CT04 - Credenciais inválidas                                          | FAIL |
+Element 'id=Nome' not visible after 10 seconds.
+------------------------------------------------------------------------------
+Login                                                                 | FAIL |
+4 tests, 1 passed, 3 failed
+
+[log.html](https://github.com/user-attachments/files/28488955/log.html)
+[output.xml](https://github.com/user-attachments/files/28488957/output.xml)
+[report.html](https://github.com/user-attachments/files/28488959/report.html)
+
+
+
+
+<img width="1920" height="897" alt="selenium-screenshot-4" src="https://github.com/user-attachments/assets/9db5e0f9-b66e-44d6-a3f3-e4cdab5fd1ab" />
+<img width="1920" height="897" alt="selenium-screenshot-1" src="https://github.com/user-attachments/assets/a7cf671a-ad25-43af-94fd-aad597159c49" />
+
+
+<img width="1920" height="897" alt="selenium-screenshot-2" src="https://github.com/user-attachments/assets/92389801-ad2b-4fb0-82c8-af864ab943ad" />
+<img width="1920" height="897" alt="selenium-screenshot-3" src="https://github.com/user-attachments/assets/fb36e323-3132-4aa4-a13d-537998d186b8" />
+
