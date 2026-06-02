@@ -246,5 +246,70 @@ Respostas
     ]
 }
 ```
+
+# Implementação no Postman
+
+<html><body>
+<!--StartFragment--><html><head></head><body><h1>Implementação dos Testes da API no Postman</h1><h2>Objetivo</h2><p>Validar o funcionamento do endpoint de cadastro de idosos utilizando o Postman, verificando cenários de sucesso e falha por meio de testes automatizados.</p><h2>Endpoint Testado</h2><pre><code class="language-http">POST http://localhost:8000/idoso/criar
+</code></pre><h2>Configuração da Requisição</h2><h3>Headers</h3>
+Chave | Valor
+-- | --
+Content-Type | application/json
+
+<h3>Autenticação</h3><p>Não aplicável.</p><hr><h1>Caso de Teste 01 — Cadastro com sucesso</h1><h2>Body</h2><pre><code class="language-json">{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+</code></pre><h2>Script de Teste</h2><pre><code class="language-javascript">pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+
+
+</code></pre><hr><h1>Caso de Teste 02 — Altura inválida</h1><h2>Body</h2><pre><code class="language-json">{
+  "nome": "José da Silva",
+  "altura": 0,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+</code></pre><h2>Script de Teste</h2><pre><code class="language-javascript">pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+</code></pre><hr><h1>Caso de Teste 03 — Altura acima do limite</h1><h2>Body</h2><pre><code class="language-json">{
+  "nome": "José da Silva",
+  "altura": 3.5,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+</code></pre><h2>Script de Teste</h2><pre><code class="language-javascript">pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+</code></pre><hr><h1>Caso de Teste 04 — Senha inválida</h1><h2>Body</h2><pre><code class="language-json">{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 68,
+  "peso": 82.5,
+  "senha": "123"
+}
+</code></pre><h2>Script de Teste</h2><pre><code class="language-javascript">pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+</code></pre><hr><h1>Caso de Teste 05 — Idade inválida</h1><h2>Body</h2><pre><code class="language-json">{
+  "nome": "José da Silva",
+  "altura": 1.75,
+  "idade": 50,
+  "peso": 82.5,
+  "senha": "12345678"
+}
+</code></pre><h2>Script de Teste</h2><pre><code class="language-javascript">pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+</code></pre></body></html><!--EndFragment-->
+</body>
+</html>
  
 
