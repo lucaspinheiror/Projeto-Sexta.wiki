@@ -196,3 +196,83 @@ Resposta:
         }
     ]
 }
+
+# 7. API-02-Implementacao-Postman
+
+URL: PUT http://localhost:8000/consulta/editar/1
+
+Headers: Content-Type: application/json
+
+CT01 -
+Body:
+
+{
+  "idoso_id": 0,
+  "data_consulta": "2026-06-05T14:00:00",
+  "nome_medico": "Carlos Silva"
+}
+
+Tests:
+
+pm.test("Status 422", function () {
+    pm.response.to.have.status(422);
+});
+
+CT02 -
+Body:
+
+{
+  "idoso_id": 1,
+  "data_consulta": "2026-06-05T14:00:00",
+  "nome_medico": "Dr"
+}
+
+Tests:
+
+pm.test("Status 422", function () {
+    pm.response.to.have.status(422);
+});
+
+CT03 -
+Body:
+
+{
+  "idoso_id": 1,
+  "data_consulta": "2026-06-05T14:00:00",
+  "nome_medico": "Carlos Silva",
+  "observacao": "Retorno",
+  "local": "Hospital Central"
+}
+
+Tests:
+
+pm.test("Status 200", function () {
+    pm.response.to.have.status(200);
+});
+
+# 8. API-02-Relatorio
+
+| Caso de Teste | Resultado Esperado | Resultado Obtido | Status |
+|---------|---------|---------|---------|
+| CT01 | 422 | 422 | Aprovado |
+| CT02 | 422 | 422 | Aprovado |
+| CT03 | 200 | 200 | Aprovado |
+
+
+CT01, CT02 e CT03: 
+
+<img width="484" height="297" alt="image" src="https://github.com/user-attachments/assets/8a5ea66c-a16a-4de2-91e7-4c236aec1778" />
+
+
+CT01:
+
+<img width="579" height="435" alt="image" src="https://github.com/user-attachments/assets/ff194cb3-5200-4ea3-b742-2e95899a06f7" />
+
+CT02:
+
+<img width="571" height="400" alt="image" src="https://github.com/user-attachments/assets/c0b58312-8f18-4a56-a913-1218a8067955" />
+
+CT03:
+
+<img width="574" height="345" alt="image" src="https://github.com/user-attachments/assets/7ff6ee7e-61a3-4f19-ba4a-616db77d33a3" />
+
