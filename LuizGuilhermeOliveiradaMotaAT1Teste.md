@@ -119,25 +119,23 @@ Altura nula
 Altura válida
 
 
-# 2.
+# 2. Documentação da API — Cadastro de Idoso
 
-# Documentação da API — Cadastro de Idoso
-
-## Endpoint
+Endpoint
 
 POST /idoso/criar
 
-## Descrição
+Descrição
 
 Responsável pelo cadastro de idosos no sistema.
 
-## Requisição
+Requisição
 
-### Headers
+Headers
 
 Content-Type: application/json
 
-### Body
+Body
 
 ```json
 {
@@ -149,9 +147,9 @@ Content-Type: application/json
 }
 ```
 
-## Respostas
+Respostas
 
-### 201 — Registrado com sucesso
+201 — Registrado com sucesso
 
 ```json
 {
@@ -163,7 +161,7 @@ Content-Type: application/json
 }
 ```
 
-### 422 — Altura inválida
+422 — Altura inválida
 
 ```json
 {
@@ -184,7 +182,7 @@ Content-Type: application/json
 }
 ```
 
-### 422 — Idade inválida
+422 — Idade inválida
 
 ```json
 {
@@ -205,7 +203,7 @@ Content-Type: application/json
 }
 ```
 
-### 422 — Peso inválido
+422 — Peso inválido
 
 ```json
 {
@@ -226,7 +224,7 @@ Content-Type: application/json
 }
 ```
 
-### 422 — Senha inválida
+422 — Senha inválida
 
 ```json
 {
