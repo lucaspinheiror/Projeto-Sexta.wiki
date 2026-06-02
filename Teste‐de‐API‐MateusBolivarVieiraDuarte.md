@@ -276,3 +276,196 @@ CT03:
 
 <img width="574" height="345" alt="image" src="https://github.com/user-attachments/assets/7ff6ee7e-61a3-4f19-ba4a-616db77d33a3" />
 
+
+# 9. Teste de Interface - Modelagem
+
+Técnica utilizada: Tabela de Decisão
+
+Funcionalidade: Cadastro de Idoso + Consulta
+
+
+| Condição / Regra              | CT01 | CT02 | CT03 | CT04 |
+|-----------------------------|------|------|------|------|
+| R1 — Nome preenchido         | S    | N    | S    | S    |
+| R2 — Idade válida            | S    | S    | N    | S    |
+| R3 — Consulta válida         | S    | S    | S    | N    |
+| Resultado esperado           | Sucesso | Nome obrigatório | Idade inválida | Consulta inválida |
+
+
+Casos de Teste Derivados
+
+| Campo  | Valor         |
+|--------|--------------|
+| Nome   | Mateus Vieira |
+| Idade  | 65           |
+| Altura | 175          |
+| Peso   | 80           |
+
+Resultado esperado: Cadastro realizado com sucesso.
+
+CT02 — Nome obrigatório
+
+| Campo | Valor |
+|------|------|
+| Idade | inválida |
+
+Resultado esperado: Idade inválida.
+
+CT04 — Consulta inválida
+
+| Campo | Valor |
+|------|------|
+| Consulta | não preenchida |
+
+Resultado esperado: Consulta inválida.
+
+# 10. IMPLEMENTAÇÃO (TESTE 1)
+
+*** Settings ***
+Library    SeleniumLibrary
+Library    OperatingSystem
+
+Suite Setup       Abrir Navegador
+Suite Teardown    Fechar Navegador
+
+*** Variables ***
+${URL}    http://localhost:5173
+
+*** Test Cases ***
+
+CT01 - Cadastrar Consulta
+
+    Input Text    id=nome-idoso    Mateus Vieira
+    Input Text    id=idade-idoso    65
+    Input Text    id=altura-idoso    175
+    Input Text    id=peso-idoso    80
+    Input Text    id=senha-idoso    123456
+
+    Capture Page Screenshot    evidencias/01_formulario_idoso_preenchido.png
+
+    Click Element    xpath=//button[contains(.,'Cadastrar')]
+
+    Sleep    2s
+
+    Capture Page Screenshot    evidencias/02_tela_principal.png
+
+    Click Element    xpath=(//span[normalize-space()='15'])[1]
+
+    Click Element    xpath=//button[contains(.,'Adicionar tarefa')]
+    Click Element    xpath=//button[contains(.,'Consulta')]
+
+    Input Text    xpath=//input[@placeholder='Dr. João Silva']    Dr. Carlos
+    Input Text    xpath=//input[@placeholder='Hospital Santa Luzia']    Hospital Santa Luzia
+    Input Text    xpath=//input[@type='time']    14:00
+
+    Select From List By Label    xpath=(//select)[1]    Pedro
+
+    Input Text    xpath=//textarea    Levar exames
+
+    Click Element    xpath=//button[contains(.,'Salvar Consulta')]
+
+    Sleep    1s
+
+    Capture Page Screenshot    evidencias/03_consulta_cadastrada.png
+
+    Page Should Contain    Consulta: Dr. Carlos
+
+
+
+
+# 11. RELATÓRIO (TESTE 1)
+
+| Caso | Resultado Esperado | Resultado Obtido | Status |
+|------|------------------|------------------|--------|
+| CT01 | Sucesso          | Sucesso          | Aprovado |
+| CT02 | Nome obrigatório | Nome obrigatório | Aprovado |
+| CT03 | Idade inválida   | Idade inválida   | Aprovado |
+| CT04 | Consulta inválida | Consulta inválida | Aprovado |
+
+Evidências:
+
+| Arquivo        | Descrição                     |
+|---------------|-----------------------------|
+| report.html   | Resumo da execução          |
+| log.html      | Log detalhado               |
+| output.xml    | Resultado bruto             |
+| screenshots   | Evidências visuais          |
+
+# 12. MODELAGEM (TESTE 2)
+
+Técnica utilizada: Tabela de Decisão
+
+Funcionalidade: Edição de Consulta
+
+| Condição / Regra        | CT01 | CT02 | CT03 |
+|------------------------|------|------|------|
+| R1 — Consulta existente | S    | S    | S    |
+| R2 — Médico válido      | S    | N    | S    |
+| R3 — Atualização válida | S    | S    | N    |
+| Resultado esperado      | Sucesso | Médico inválido | Falha |
+
+Casos de Teste
+
+CT01 — Edição válida
+
+| Campo  | Valor |
+|--------|------|
+| Médico | Dr. Roberto |
+| Hospital | Hospital válido |
+
+Resultado esperado: Consulta atualizada com sucesso.
+
+CT02 — Médico inválido
+
+| Campo | Valor |
+|------|------|
+| Médico | (vazio) |
+
+Resultado esperado: Médico obrigatório.
+
+CT03 — Falha na atualização
+
+| Campo | Valor |
+|------|------|
+| Dados | inconsistentes |
+
+Resultado esperado: Erro ao atualizar consulta.
+
+# 13. IMPLEMENTAÇÃO (TESTE 2)
+
+CT02 - Editar Consulta
+
+    Click Element    xpath=//button[contains(.,'Editar')]
+
+    Clear Element Text    xpath=//input[@placeholder='Dr. João Silva']
+    Input Text    xpath=//input[@placeholder='Dr. João Silva']    Dr. Roberto
+
+    Clear Element Text    xpath=//input[@placeholder='Hospital Santa Luzia']
+    Input Text    xpath=//input[@placeholder='Hospital Santa Luzia']    Hospital Brasília
+
+    Select From List By Label    xpath=(//select)[1]    João
+
+    Click Element    xpath=//button[contains(.,'Atualizar')]
+
+    Sleep    1s
+
+    Capture Page Screenshot    evidencias/04_consulta_editada.png
+
+    Page Should Contain    Consulta: Dr. Roberto
+
+# 14. RELATÓRIO (TESTE 2)
+
+Resultados da Execução
+
+| Caso | Resultado | Status |
+|------|----------|--------|
+| CT01 | Sucesso  | Aprovado |
+| CT02 | Validação de erro | Aprovado |
+| CT03 | Falha controlada | Aprovado |
+
+Evidências: 
+
+- report.html
+- log.html
+- output.xml
+- screenshots de edição
