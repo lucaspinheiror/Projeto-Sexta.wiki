@@ -579,33 +579,34 @@ CT04 — PARTIÇÃO P4: IDADE VÁLIDA
 Atualizado com sucesso
 
 # 6 DOCUMENTACAO AP2
-# DOCUMENTAÇÃO DA API — EDIÇÃO DE IDOSO
 
-## Endpoint
+DOCUMENTAÇÃO DA API — EDIÇÃO DE IDOSO
+
+Endpoint
 
 ```http
 PUT /idoso/editar/{id}
 ```
 
-## Descrição
+Descrição
 
 Responsável pela atualização dos dados de um idoso previamente cadastrado no sistema.
 
-## Requisição
+Requisição
 
-### Headers
+Headers
 
 | Chave | Valor |
 |---------|---------|
 | Content-Type | application/json |
 
-### Parâmetro de Rota
+Parâmetro de Rota
 
 | Parâmetro | Tipo | Descrição |
 |------------|------|-----------|
 | id | integer | Identificador do idoso a ser atualizado |
 
-### Body
+Body
 
 ```json
 {
@@ -617,9 +618,9 @@ Responsável pela atualização dos dados de um idoso previamente cadastrado no 
 }
 ```
 
-## Respostas
+Respostas
 
-### 200 — Atualização realizada com sucesso
+200 — Atualização realizada com sucesso
 
 ```json
 {
@@ -632,7 +633,7 @@ Responsável pela atualização dos dados de um idoso previamente cadastrado no 
 }
 ```
 
-### 422 — Idade abaixo do mínimo permitido
+422 — Idade abaixo do mínimo permitido
 
 ```json
 {
@@ -653,7 +654,7 @@ Responsável pela atualização dos dados de um idoso previamente cadastrado no 
 }
 ```
 
-### 422 — Idade acima do máximo permitido
+422 — Idade acima do máximo permitido
 
 ```json
 {
@@ -674,7 +675,7 @@ Responsável pela atualização dos dados de um idoso previamente cadastrado no 
 }
 ```
 
-### 200 — Idade nula
+200 — Idade nula
 
 ```json
 {
@@ -687,7 +688,7 @@ Responsável pela atualização dos dados de um idoso previamente cadastrado no 
 }
 ```
 
-### 200 — Idade válida
+200 — Idade válida
 
 ```json
 {
