@@ -1390,7 +1390,7 @@ s://github.com/user-attachments/files/28488459/log.html)
 
 ---
 
-## 📊 Tabela de Decisão
+📊 Tabela de Decisão
 
 | Condição / Regra | CT01 | CT02 | CT03 | CT04 |
 |------------------|------|------|------|------|
@@ -1401,11 +1401,11 @@ s://github.com/user-attachments/files/28488459/log.html)
 
 ---
 
-## 🧪 Casos de Teste Derivados da Tabela de Decisão
+Caso de Teste Derivados da Tabela de Decisão
 
 ---
 
-### CT01 — Login válido
+CT01 — Login válido
 
 **Campo | Valor**
 
@@ -1417,7 +1417,7 @@ Login realizado com sucesso (redireciona para tela principal)
 
 ---
 
-### CT02 — Nome obrigatório
+CT02 — Nome obrigatório
 
 **Campo | Valor**
 
@@ -1429,7 +1429,7 @@ Mensagem: Nome obrigatório
 
 ---
 
-### CT03 — Senha obrigatória
+CT03 — Senha obrigatória
 
 **Campo | Valor**
 
