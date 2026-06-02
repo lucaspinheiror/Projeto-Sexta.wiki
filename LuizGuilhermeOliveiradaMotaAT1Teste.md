@@ -703,11 +703,10 @@ Respostas
 
 # 7. Implementação no Postman 
 
-# 3. IMPLEMENTAÇÃO NO POSTMAN
 
 
 
-## Objetivo
+Objetivo
 
 
 
@@ -715,7 +714,7 @@ Validar o funcionamento do endpoint de edição de idosos utilizando o Postman, 
 
 
 
-## Endpoint Testado
+Endpoint Testado
 
 
 
@@ -727,11 +726,11 @@ PUT http://127.0.0.1:8000/idoso/editar/1
 
 
 
-## Configuração da Requisição
+Configuração da Requisição
 
 
 
-### Headers
+Headers
 
 
 
@@ -743,7 +742,7 @@ PUT http://127.0.0.1:8000/idoso/editar/1
 
 
 
-### Autenticação
+Autenticação
 
 
 
@@ -755,11 +754,11 @@ Não aplicável.
 
 
 
-## Caso de Teste 01 — Idade válida
+Caso de Teste 01 — Idade válida
 
 
 
-### Body (Request)
+Body (Request)
 
 
 
@@ -783,7 +782,7 @@ Não aplicável.
 
 
 
-### Testes (Postman - Tests)
+Testes (Postman - Tests)
 
 
 
@@ -814,11 +813,11 @@ pm.test("Idade atualizada com sucesso", function () {
 
 
 
-## Caso de Teste 02 — Idade abaixo do mínimo permitido
+Caso de Teste 02 — Idade abaixo do mínimo permitido
 
 
 
-### Body (Request)
+Body (Request)
 
 
 
@@ -873,11 +872,11 @@ pm.test("Mensagem de erro de idade mínima", function () {
 
 
 
-## Caso de Teste 03 — Idade acima do limite permitido
+Caso de Teste 03 — Idade acima do limite permitido
 
 
 
-### Body (Request)
+Body (Request)
 
 
 
@@ -901,7 +900,7 @@ pm.test("Mensagem de erro de idade mínima", function () {
 
 
 
-### Testes (Postman - Tests)
+Testes (Postman - Tests)
 
 
 
@@ -932,11 +931,10 @@ pm.test("Mensagem de erro de idade máxima", function () {
 
 
 
-## Caso de Teste 04 — Idade nula
+Caso de Teste 04 — Idade nula
 
 
-
-### Body (Request)
+Body (Request)
 
 
 
@@ -960,7 +958,7 @@ pm.test("Mensagem de erro de idade máxima", function () {
 
 
 
-### Testes (Postman - Tests)
+Testes (Postman - Tests)
 
 
 
@@ -991,11 +989,11 @@ pm.test("Idade nula aceita", function () {
 
 
 
-## Caso de Teste 05 — Idade no limite máximo válido
+Caso de Teste 05 — Idade no limite máximo válido
 
 
 
-### Body (Request)
+Body (Request)
 
 
 
@@ -1019,7 +1017,7 @@ pm.test("Idade nula aceita", function () {
 
 
 
-### Testes (Postman - Tests)
+Testes (Postman - Tests)
 
 
 
