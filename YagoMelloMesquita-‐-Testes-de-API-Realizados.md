@@ -1,6 +1,6 @@
 # Respostas das Questões
 
-## 1. Modelagem do Primeiro Teste de API
+# 1. Modelagem do Primeiro Teste de API
 
 **Endpoint testado:** `/consulta/deletar/{id}`
 
@@ -60,7 +60,7 @@ Status Code: 200
 
 ---
 
-## 2. Documentação do Endpoint Testado
+# 2. Documentação do Endpoint Testado
 
 ### Endpoint
 
@@ -88,7 +88,7 @@ Exclui uma consulta cadastrada a partir de seu identificador.
 
 ---
 
-## 3. Implementação do Teste no Postman
+# 3. Implementação do Teste no Postman
 
 ### Script para sucesso
 
@@ -114,7 +114,7 @@ pm.test("Status code é 404", function () {
 
 ---
 
-## 4. Relatório do Primeiro Teste
+# 4. Relatório do Primeiro Teste
 
 | Caso de Teste | Resultado |
 |--------------|------------|
@@ -138,7 +138,7 @@ consulta excluida com sucesso
 
 ---
 
-## 5. Modelagem do Segundo Teste de API
+# 5. Modelagem do Segundo Teste de API
 
 **Endpoint testado:** `/consulta/listar`
 
@@ -192,7 +192,7 @@ Status Code: 200
 
 ---
 
-## 6. Documentação do Endpoint Testado
+# 6. Documentação do Endpoint Testado
 
 ### Endpoint
 
@@ -227,7 +227,7 @@ Retorna todas as consultas cadastradas.
 
 ---
 
-## 7. Modelagem do Teste de Interface
+# 7. Modelagem do Teste de Interface
 
 **Funcionalidade:** Tela de listagem de consultas
 
@@ -260,7 +260,7 @@ Pré-condição: não existem consultas cadastradas.
 
 ---
 
-## 8. Relatório do Segundo Teste
+# 8. Relatório do Segundo Teste
 
 | Caso de Teste | Resultado |
 |--------------|------------|
