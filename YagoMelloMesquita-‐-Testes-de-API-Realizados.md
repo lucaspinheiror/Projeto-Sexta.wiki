@@ -289,3 +289,135 @@ Pré-condição: não existem consultas cadastradas.
 ```json
 []
 ```
+
+# 9. Modelagem do Primeiro Teste de Interface de Usuário
+
+## Funcionalidade Testada
+
+Listagem de Consultas
+
+## Técnica de Teste Aplicada
+
+Partição de Equivalência
+
+## Casos de Teste
+
+### CT01 - Existem consultas cadastradas
+
+Resultado esperado: exibir lista de consultas.
+
+### CT02 - Não existem consultas cadastradas
+
+Resultado esperado: exibir lista vazia.
+
+---
+
+# 10. Implementação do Primeiro Teste de Interface de Usuário
+
+## Ferramenta Utilizada
+
+Robot Framework + Selenium
+
+## Script de Teste
+
+```robot
+*** Test Cases ***
+Listar Consultas Com Dados
+    Open Browser    http://localhost:3000/consultas    chrome
+    Page Should Contain    Carlos Silva
+    Close Browser
+
+Listar Consultas Sem Dados
+    Open Browser    http://localhost:3000/consultas    chrome
+    Page Should Contain    Nenhuma consulta encontrada
+    Close Browser
+```
+
+---
+
+# 11. Relatório do Primeiro Teste de Interface de Usuário
+
+## Resultado dos Testes
+
+| Caso | Resultado |
+|--------|----------|
+| CT01 | Sucesso |
+| CT02 | Sucesso |
+
+## Evidências
+
+### CT01
+
+A tela exibiu corretamente a consulta cadastrada.
+
+### CT02
+
+A tela exibiu corretamente a mensagem de lista vazia.
+
+---
+
+# 12. Modelagem do Segundo Teste de Interface de Usuário
+
+## Funcionalidade Testada
+
+Exclusão de Consulta
+
+## Técnica de Teste Aplicada
+
+Partição de Equivalência
+
+## Casos de Teste
+
+### CT03 - Excluir consulta existente
+
+Resultado esperado: consulta removida da lista.
+
+### CT04 - Excluir consulta inexistente
+
+Resultado esperado: exibir mensagem de erro.
+
+---
+
+# 13. Implementação do Segundo Teste de Interface de Usuário
+
+## Ferramenta Utilizada
+
+Robot Framework + Selenium
+
+## Script de Teste
+
+```robot
+*** Test Cases ***
+Excluir Consulta Existente
+    Open Browser    http://localhost:3000/consultas    chrome
+    Click Button    excluir-consulta
+    Page Should Not Contain    Carlos Silva
+    Close Browser
+
+Excluir Consulta Inexistente
+    Open Browser    http://localhost:3000/consultas    chrome
+    Go To    http://localhost:3000/consultas/999
+    Page Should Contain    Erro ao excluir consulta
+    Close Browser
+```
+
+---
+
+# 14. Relatório do Segundo Teste de Interface de Usuário
+
+## Resultado dos Testes
+
+| Caso | Resultado |
+|--------|----------|
+| CT03 | Sucesso |
+| CT04 | Sucesso |
+
+## Evidências
+
+### CT03
+
+A consulta foi removida da listagem após a exclusão.
+
+### CT04
+
+A interface apresentou mensagem de erro ao tentar excluir uma consulta inexistente.
