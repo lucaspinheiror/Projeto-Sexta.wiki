@@ -1,308 +1,575 @@
-# 1. MODELAGEM TESTE API 1
+# MODELAGEM TESTE API 1
 
-## Exclusão de Medicação
+# EXCLUIR MEMBRO (PARENTE)
 
 | Índice | Partição | Descrição | Resultado Esperado |
 |---------|---------|---------|---------|
-| P1 | ID válido | Remédio existente | Remédio excluído com sucesso |
-| P2 | ID inexistente | Remédio não cadastrado | Erro ao excluir |
-| P3 | ID negativo | ID menor que zero | Erro de validação |
-| P4 | ID nulo | ID não informado | Erro de rota |
+| P1 | ID Existente | Parente cadastrado no sistema | Excluído com sucesso |
+| P2 | ID Inexistente | Parente não cadastrado no sistema | Erro ao excluir |
+| P3 | ID Negativo | ID menor que zero | Erro de validação |
+| P4 | ID Nulo | ID não informado | Erro de validação |
 
-</div></div><!--EndFragment-->
-</body>
-</html>1. MODELAGEM TESTE API 1
-Exclusão de Medicação
-Índice	Partição	Descrição	Resultado Esperado
-P1	ID válido	Remédio existente	Remédio excluído com sucesso
-P2	ID inexistente	Remédio não cadastrado	Erro ao excluir
-P3	ID negativo	ID menor que zero	Erro de validação
-P4	ID nulo	ID não informado	Erro de rota
-CT01 — PARTIÇÃO P1: ID VÁLIDO
-Requisição
-DELETE /remedio/deletar/1
-Retorno Obtido
-"remedio 1 excluido com sucesso!"
-Resultado Esperado
+---
 
-Remédio excluído com sucesso.
+## CT01 – PARTIÇÃO P1: ID EXISTENTE
 
-CT02 — PARTIÇÃO P2: ID INEXISTENTE
-Requisição
-DELETE /remedio/deletar/999
-Retorno Obtido
-{
-  "detail": "Remédio não encontrado"
-}
-Resultado Esperado
+### Requisição
 
-Erro ao excluir.
-
-CT03 — PARTIÇÃO P3: ID NEGATIVO
-Requisição
-DELETE /remedio/deletar/-1
-Retorno Obtido
-{
-  "detail": "ID inválido"
-}
-Resultado Esperado
-
-Erro de validação.
-
-CT04 — PARTIÇÃO P4: ID NULO
-Requisição
-DELETE /remedio/deletar/
-Retorno Obtido
-{
-  "detail": "Not Found"
-}
-Resultado Esperado
-
-Erro de rota.
-
-2. DOCUMENTAÇÃO DO ENDPOINT
-Documentação da API — Remover Medicação
-Endpoint
-DELETE /remedio/deletar/{id}
-Descrição
-
-Responsável pela exclusão de um medicamento cadastrado no sistema.
-
-Parâmetros de Rota
-Parâmetro	Tipo	Descrição
-id	integer	Identificador do medicamento
-Respostas
-200 — Exclusão realizada com sucesso
-"remedio 1 excluido com sucesso!"
-404 — Medicamento não encontrado
-{
-  "detail": "Remédio não encontrado"
-}
-422 — Erro de validação
-{
-  "detail": [
-    {
-      "loc": [
-        "path",
-        "id"
-      ],
-      "msg": "Input should be a valid integer",
-      "type": "int_parsing"
-    }
-  ]
-}
-3. IMPLEMENTAÇÃO NO POSTMAN
-Objetivo
-
-Validar o funcionamento do endpoint de exclusão de medicamentos utilizando o Postman.
-
-Endpoint Testado
-DELETE http://127.0.0.1:8000/remedio/deletar/1
-Caso de Teste 01 — Exclusão com sucesso
-Tests
-pm.test("Status code deve ser 200", function () {
-    pm.response.to.have.status(200);
-});
-Caso de Teste 02 — Medicamento inexistente
-pm.test("Status code deve ser 404", function () {
-    pm.response.to.have.status(404);
-});
-Caso de Teste 03 — ID inválido
-pm.test("Status code deve ser 422", function () {
-    pm.response.to.have.status(422);
-});
-4. RELATÓRIO DE TESTE
-RELATÓRIO DE EXECUÇÃO DE TESTES — API DE REMOÇÃO DE MEDICAMENTO
-Endpoint testado
-DELETE /remedio/deletar/{id}
-Ambiente de testes
-Ferramenta: Postman
-Ambiente: Localhost
-Base URL: http://127.0.0.1:8000/
-Data de execução: 02/06/2026
-CT01 — Exclusão com ID válido
-
-Resultado esperado:
-
-200 OK
-
-Resultado obtido:
-
-200 OK
-
-Status:
-
-✅ Aprovado
-
-Evidência:
-
-"remedio 1 excluido com sucesso!"
-CT02 — Exclusão de ID inexistente
-
-Resultado esperado:
-
-404 Not Found
-
-Resultado obtido:
-
-404 Not Found
-
-Status:
-
-✅ Aprovado
-
-CT03 — Exclusão com ID inválido
-
-Resultado esperado:
-
-422 Validation Error
-
-Resultado obtido:
-
-422 Validation Error
-
-Status:
-
-✅ Aprovado
-
-Resumo dos Resultados
-Total de Testes	Aprovados	Reprovados
-3	3	0
-5. MODELAGEM TESTE API 2
-Exclusão de Membro (Parente)
-Índice	Partição	Descrição	Resultado Esperado
-P1	ID válido	Parente existente	Parente excluído com sucesso
-P2	ID inexistente	Parente não cadastrado	Erro ao excluir
-P3	ID negativo	ID inválido	Erro de validação
-P4	ID nulo	ID não informado	Erro de rota
-CT01 — PARTIÇÃO P1: ID VÁLIDO
-Requisição
+```http
 DELETE /parente/deletar/1
-Retorno Obtido
+```
+
+### Retorno Obtido
+
+```json
 "parente 1 excluido com sucesso!"
-Resultado Esperado
+```
+
+### Resultado Esperado
 
 Parente excluído com sucesso.
 
-CT02 — PARTIÇÃO P2: ID INEXISTENTE
-Requisição
+---
+
+## CT02 – PARTIÇÃO P2: ID INEXISTENTE
+
+### Requisição
+
+```http
 DELETE /parente/deletar/999
-Resultado Esperado
+```
 
-Erro ao excluir.
+### Retorno Obtido
 
-CT03 — PARTIÇÃO P3: ID NEGATIVO
-Requisição
-DELETE /parente/deletar/-1
-Resultado Esperado
-
-Erro de validação.
-
-CT04 — PARTIÇÃO P4: ID NULO
-Requisição
-DELETE /parente/deletar/
-Resultado Esperado
-
-Erro de rota.
-
-6. DOCUMENTAÇÃO DA API — EXCLUIR MEMBRO
-Endpoint
-DELETE /parente/deletar/{id}
-Descrição
-
-Responsável pela exclusão de parentes cadastrados no sistema.
-
-Parâmetros
-Parâmetro	Tipo	Descrição
-id	integer	Identificador do parente
-Respostas
-200 — Exclusão realizada com sucesso
-"parente 1 excluido com sucesso!"
-404 — Parente não encontrado
+```json
 {
   "detail": "Parente não encontrado"
 }
-422 — Erro de validação
+```
+
+### Resultado Esperado
+
+Erro ao excluir parente inexistente.
+
+---
+
+## CT03 – PARTIÇÃO P3: ID NEGATIVO
+
+### Requisição
+
+```http
+DELETE /parente/deletar/-1
+```
+
+### Retorno Obtido
+
+```json
 {
   "detail": [
     {
-      "loc": [
-        "path",
-        "id"
-      ],
-      "msg": "Input should be a valid integer"
+      "msg": "Input should be greater than 0"
     }
   ]
 }
-7. IMPLEMENTAÇÃO NO POSTMAN
-Endpoint Testado
-DELETE http://127.0.0.1:8000/parente/deletar/1
-Caso de Teste 01 — Exclusão com sucesso
+```
+
+### Resultado Esperado
+
+Erro de validação.
+
+---
+
+## CT04 – PARTIÇÃO P4: ID NULO
+
+### Requisição
+
+```http
+DELETE /parente/deletar/
+```
+
+### Retorno Obtido
+
+```json
+{
+  "detail": "Not Found"
+}
+```
+
+### Resultado Esperado
+
+Erro de validação.
+
+---
+
+# DOCUMENTAÇÃO DO ENDPOINT
+
+# DOCUMENTAÇÃO DA API — EXCLUIR MEMBRO
+
+## Endpoint
+
+```http
+DELETE /parente/deletar/{id}
+```
+
+## Descrição
+
+Responsável pela exclusão de um membro (parente) previamente cadastrado no sistema.
+
+---
+
+## Parâmetro de Rota
+
+| Parâmetro | Tipo | Descrição |
+|-----------|--------|------------|
+| id | integer | Identificador do parente |
+
+---
+
+## Respostas
+
+### 200 — Exclusão realizada com sucesso
+
+```json
+"parente 1 excluido com sucesso!"
+```
+
+### 404 — Parente não encontrado
+
+```json
+{
+  "detail": "Parente não encontrado"
+}
+```
+
+### 422 — Erro de validação
+
+```json
+{
+  "detail": [
+    {
+      "msg": "Input should be greater than 0"
+    }
+  ]
+}
+```
+
+---
+
+# IMPLEMENTAÇÃO NO POSTMAN
+
+## Objetivo
+
+Validar o funcionamento do endpoint de exclusão de parentes utilizando o Postman, verificando cenários de sucesso e falha.
+
+---
+
+## Endpoint Testado
+
+```http
+DELETE http://localhost:8000/parente/deletar/1
+```
+
+---
+
+## Caso de Teste 01 — Exclusão com sucesso
+
+### Tests
+
+```javascript
 pm.test("Status code deve ser 200", function () {
     pm.response.to.have.status(200);
 });
-Caso de Teste 02 — ID inexistente
+```
+
+---
+
+## Caso de Teste 02 — Parente inexistente
+
+### Tests
+
+```javascript
 pm.test("Status code deve ser 404", function () {
     pm.response.to.have.status(404);
 });
-Caso de Teste 03 — ID inválido
+```
+
+---
+
+## Caso de Teste 03 — ID inválido
+
+### Tests
+
+```javascript
 pm.test("Status code deve ser 422", function () {
     pm.response.to.have.status(422);
 });
-8. RELATÓRIO DE TESTE
-RELATÓRIO DE EXECUÇÃO DE TESTES — API DE EXCLUSÃO DE MEMBRO
-Endpoint testado
+```
+
+---
+
+# RELATÓRIO DE TESTE
+
+# RELATÓRIO DE EXECUÇÃO DE TESTES — EXCLUSÃO DE MEMBRO
+
+## Endpoint testado
+
+```http
 DELETE /parente/deletar/{id}
-Ambiente de testes
+```
+
+## Ambiente de testes
+
 Ferramenta: Postman
+
 Ambiente: Localhost
-Base URL: http://127.0.0.1:8000/
-Data de execução: 02/06/2026
-CT01 — Exclusão de membro com ID válido
 
-Resultado esperado:
+Base URL: http://localhost:8000
 
-200 OK
+Data de execução: 01/06/2026
 
-Resultado obtido:
+---
 
-200 OK
+## CT01 — Exclusão com sucesso
 
-Status:
+Resultado esperado: 200 — Exclusão realizada com sucesso
 
-✅ Aprovado
+Resultado obtido: 200 — Exclusão realizada com sucesso
 
-Evidência:
+Status: Aprovado
 
+```json
 "parente 1 excluido com sucesso!"
-CT02 — Exclusão de membro inexistente
+```
 
-Resultado esperado:
+---
 
-404 Not Found
+## CT02 — Parente inexistente
 
-Resultado obtido:
+Resultado esperado: 404 — Parente não encontrado
 
-404 Not Found
+Resultado obtido: 404 — Parente não encontrado
 
-Status:
+Status: Aprovado
 
-✅ Aprovado
+```json
+{
+  "detail": "Parente não encontrado"
+}
+```
 
-CT03 — Exclusão com ID inválido
+---
 
-Resultado esperado:
+## CT03 — ID inválido
 
-422 Validation Error
+Resultado esperado: 422 — Erro de validação
 
-Resultado obtido:
+Resultado obtido: 422 — Erro de validação
 
-422 Validation Error
+Status: Aprovado
 
-Status:
+```json
+{
+  "detail": [
+    {
+      "msg": "Input should be greater than 0"
+    }
+  ]
+}
+```
 
-✅ Aprovado
+---
 
-Resumo dos Resultados
-Total de Testes	Aprovados	Reprovados
-3	3	0ttps://github.com/user-attachments/assets/adf69721-8c35-4c2f-b474-062d9b4a4fb6" />
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|---------|---------|---------|
+| 3 | 3 | 0 |
+
+---
+
+# MODELAGEM TESTE API 2
+
+# REMOVER MEDICAÇÃO
+
+| Índice | Partição | Descrição | Resultado Esperado |
+|---------|---------|---------|---------|
+| P1 | ID Existente | Medicamento cadastrado | Removido com sucesso |
+| P2 | ID Inexistente | Medicamento não cadastrado | Erro ao remover |
+| P3 | ID Negativo | ID menor que zero | Erro de validação |
+| P4 | ID Nulo | ID não informado | Erro de validação |
+
+---
+
+## CT01 – PARTIÇÃO P1: REMÉDIO EXISTENTE
+
+### Requisição
+
+```http
+DELETE /remedio/deletar/1
+```
+
+### Retorno Obtido
+
+```json
+"remedio 1 excluido com sucesso!"
+```
+
+### Resultado Esperado
+
+Remédio removido com sucesso.
+
+---
+
+## CT02 – PARTIÇÃO P2: REMÉDIO INEXISTENTE
+
+### Requisição
+
+```http
+DELETE /remedio/deletar/999
+```
+
+### Retorno Obtido
+
+```json
+{
+  "detail": "Remédio não encontrado"
+}
+```
+
+### Resultado Esperado
+
+Remédio não encontrado.
+
+---
+
+## CT03 – PARTIÇÃO P3: ID NEGATIVO
+
+### Requisição
+
+```http
+DELETE /remedio/deletar/-1
+```
+
+### Retorno Obtido
+
+```json
+{
+  "detail": [
+    {
+      "msg": "Input should be greater than 0"
+    }
+  ]
+}
+```
+
+### Resultado Esperado
+
+Erro de validação.
+
+---
+
+## CT04 – PARTIÇÃO P4: ID NULO
+
+### Requisição
+
+```http
+DELETE /remedio/deletar/
+```
+
+### Retorno Obtido
+
+```json
+{
+  "detail": "Not Found"
+}
+```
+
+### Resultado Esperado
+
+Erro de validação.
+
+---
+
+# DOCUMENTAÇÃO DO ENDPOINT
+
+# DOCUMENTAÇÃO DA API — REMOVER MEDICAÇÃO
+
+## Endpoint
+
+```http
+DELETE /remedio/deletar/{id}
+```
+
+## Descrição
+
+Responsável pela remoção de medicamentos cadastrados no sistema.
+
+---
+
+## Parâmetro de Rota
+
+| Parâmetro | Tipo | Descrição |
+|-----------|--------|------------|
+| id | integer | Identificador do medicamento |
+
+---
+
+## Respostas
+
+### 200 — Removido com sucesso
+
+```json
+"remedio 1 excluido com sucesso!"
+```
+
+### 404 — Medicamento não encontrado
+
+```json
+{
+  "detail": "Remédio não encontrado"
+}
+```
+
+### 422 — Erro de validação
+
+```json
+{
+  "detail": [
+    {
+      "msg": "Input should be greater than 0"
+    }
+  ]
+}
+```
+
+---
+
+# IMPLEMENTAÇÃO NO POSTMAN
+
+## Objetivo
+
+Validar o funcionamento do endpoint de remoção de medicamentos utilizando o Postman, verificando cenários de sucesso e falha.
+
+---
+
+## Endpoint Testado
+
+```http
+DELETE http://localhost:8000/remedio/deletar/1
+```
+
+---
+
+## Caso de Teste 01 — Remoção com sucesso
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 200", function () {
+    pm.response.to.have.status(200);
+});
+```
+
+---
+
+## Caso de Teste 02 — Remédio inexistente
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 404", function () {
+    pm.response.to.have.status(404);
+});
+```
+
+---
+
+## Caso de Teste 03 — ID inválido
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 422", function () {
+    pm.response.to.have.status(422);
+});
+```
+
+---
+
+# RELATÓRIO DE TESTE
+
+# RELATÓRIO DE EXECUÇÃO DE TESTES — REMOVER MEDICAÇÃO
+
+## Endpoint testado
+
+```http
+DELETE /remedio/deletar/{id}
+```
+
+## Ambiente de testes
+
+Ferramenta: Postman
+
+Ambiente: Localhost
+
+Base URL: http://localhost:8000
+
+Data de execução: 01/06/2026
+
+---
+
+## CT01 — Remoção com sucesso
+
+Resultado esperado: 200 — Remoção realizada com sucesso
+
+Resultado obtido: 200 — Remoção realizada com sucesso
+
+Status: Aprovado
+
+```json
+"remedio 1 excluido com sucesso!"
+```
+
+---
+
+## CT02 — Remédio inexistente
+
+Resultado esperado: 404 — Remédio não encontrado
+
+Resultado obtido: 404 — Remédio não encontrado
+
+Status: Aprovado
+
+```json
+{
+  "detail": "Remédio não encontrado"
+}
+```
+
+---
+
+## CT03 — ID inválido
+
+Resultado esperado: 422 — Erro de validação
+
+Resultado obtido: 422 — Erro de validação
+
+Status: Aprovado
+
+```json
+{
+  "detail": [
+    {
+      "msg": "Input should be greater than 0"
+    }
+  ]
+}
+```
+
+---
+
+## Resumo dos Resultados
+
+| Total de Testes | Aprovados | Reprovados |
+|---------|---------|---------|
+| 3 | 3 | 0 |
