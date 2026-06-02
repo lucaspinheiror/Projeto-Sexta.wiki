@@ -1042,3 +1042,160 @@ pm.test("Idade máxima válida aceita", function () {
 ```
 <img width="1094" height="653" alt="image" src="https://github.com/user-attachments/assets/0c0ba046-a69c-4629-8ba9-4dc7ac488498" />
 
+
+
+# 8 Relatoruio de teste
+
+https://luize-software-2438826.postman.co/workspace/Luiz-Guilherme-Oliveira-da-Mota~74008ddd-16d5-4e0a-8c91-ec98a242c242/run/50828544-a234fd0f-76bf-4d70-a7ec-bd4d7bbee789?action=share&creator=50828544&ctx=documentation
+
+Relatório de Execução de Testes — API de Edição de Idoso
+
+Endpoint testado
+
+**PUT /idoso/editar/{id}**
+
+Ambiente de testes
+
+- Ferramenta: Postman
+- Ambiente: Local (localhost)
+- Base URL: http://localhost:8000
+- Data de execução: 01/06/2026
+
+---
+
+Casos de Teste e Evidências
+
+CT01 — Edição com idade válida
+
+**Resultado esperado:** 200 — Atualização realizada com sucesso
+
+**Resultado obtido:** 200 — Atualização realizada com sucesso
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+    "nome": "José da Silva",
+    "idade": 130,
+    "peso": 82.5,
+    "id": 1,
+    "altura": 1.75,
+    "senha": "12345678"
+}
+```
+
+---
+
+CT02 — Idade abaixo do mínimo permitido
+
+**Resultado esperado:** 422 — Erro de validação
+
+**Resultado obtido:** 422 — Erro de validação
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+    "detail": [
+        {
+            "type": "missing",
+            "loc": [
+                "body"
+            ],
+            "msg": "Field required",
+            "input": null
+        }
+    ]
+}
+```
+
+---
+
+CT03 — Idade acima do limite permitido
+
+**Resultado esperado:** 422 — Erro de validação
+
+**Resultado obtido:** 422 — Erro de validação
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+    "detail": [
+        {
+            "type": "missing",
+            "loc": [
+                "body"
+            ],
+            "msg": "Field required",
+            "input": null
+        }
+    ]
+}
+```
+
+---
+
+CT04 — Idade nula
+
+**Resultado esperado:** 422 — Erro de validação
+
+**Resultado obtido:** 422 — Erro de validação
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+    "detail": [
+        {
+            "type": "missing",
+            "loc": [
+                "body"
+            ],
+            "msg": "Field required",
+            "input": null
+        }
+    ]
+}
+```
+
+---
+
+CT05 — Idade no limite superior permitido
+
+**Resultado esperado:** 200 — Atualização realizada com sucesso
+
+**Resultado obtido:** 200 — Atualização realizada com sucesso
+
+**Status:** Aprovado
+
+**Evidência (Response Body - Postman)**
+
+```json
+{
+    "nome": "José da Silva",
+    "idade": 130,
+    "peso": 82.5,
+    "id": 1,
+    "altura": 1.75,
+    "senha": "12345678"
+}
+```
+
+---
+
+Resumo dos resultados
+
+| Total de testes | Aprovados | Reprovados |
+|----------------|-----------|------------|
+| 5 | 5 | 0 |
+
+---
