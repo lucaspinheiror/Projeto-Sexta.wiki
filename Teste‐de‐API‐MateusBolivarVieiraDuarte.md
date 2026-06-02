@@ -420,7 +420,7 @@ CT02 - Editar Consulta
 
     Page Should Contain    Consulta: Dr. Roberto
 
-``
+```
 
 # 14. RELATÓRIO (TESTE 2)
 
