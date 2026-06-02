@@ -46,7 +46,7 @@ Resultado esperado:
   "local": "Hospital Central"
 }
 
-2. API-01-Documentacao-Consulta-Criar
+# 2. API-01-Documentacao-Consulta-Criar
 
 
 Endpoint: POST /consulta/criar
@@ -82,7 +82,7 @@ Body:
     ]
 } 
 
-3. API-01-Implementacao-Postman
+# 3. API-01-Implementacao-Postman
 
 Endpoint: POST http://localhost:8000/consulta/criar
 
