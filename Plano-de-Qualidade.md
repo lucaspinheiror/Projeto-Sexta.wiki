@@ -1,10 +1,32 @@
 ## Identificação dos atributos 
+### Adequação Funcional
 
-### Adequação funcional
+#### Justificativa
 
-- **Completude funcional:** O sistema deve ser capaz de atender às funcionalidades e tarefas baseado nos objetivos dos utilizadores.
-- **Correção funcional:** O sistema deve garantir resultados adequados e precisos de acordo com o que os usuários esperam.
-- **Coerência funcional:** O sistema deve garantir que seus recursos facilitem a realização de tarefas dos usuários.
+A Adequação Funcional foi selecionada como um atributo relevante para o projeto devido à necessidade de garantir que todas as funcionalidades relacionadas ao acompanhamento e gerenciamento de idosos estejam disponíveis e operem corretamente. O sistema deve permitir o cadastro de idosos, o registro de consultas, o gerenciamento de informações de saúde e a visualização dos dados de forma confiável, auxiliando cuidadores e profissionais responsáveis no acompanhamento dos pacientes.
+
+Como o sistema tem como objetivo central organizar informações importantes sobre os idosos e facilitar o acompanhamento de sua saúde, qualquer falha ou ausência de funcionalidades pode comprometer a utilização da plataforma. Portanto, é essencial assegurar que os requisitos definidos para o projeto sejam implementados integralmente e funcionem conforme esperado.
+
+#### Meta Quantitativa
+
+* Implementar pelo menos 95% das funcionalidades previstas nos requisitos do sistema.
+* Obter aprovação em pelo menos 95% dos testes funcionais executados.
+* Garantir que as principais tarefas do sistema (cadastro de idosos, cadastro de consultas e visualização de informações) possam ser concluídas em até 3 etapas pelo usuário.
+
+#### Metodologia de Validação
+
+A validação será realizada por meio da execução de testes funcionais manuais e automatizados, verificando se as funcionalidades desenvolvidas atendem aos requisitos definidos pelo projeto.
+
+#### Ferramentas Utilizadas
+
+* Robot Framework para automação de testes funcionais.
+* Postman para validação dos endpoints da API.
+* Jira para acompanhamento dos requisitos e funcionalidades implementadas.
+
+#### Aplicação em Contexto Profissional
+
+Em um ambiente profissional, a adequação funcional poderia ser validada por meio de Testes de Aceitação do Usuário (UAT), realizados com profissionais da área da saúde, cuidadores e demais usuários finais. Além disso, seria possível coletar feedback contínuo após a implantação do sistema para identificar necessidades de melhoria e funcionalidades adicionais.
+
 
 ### Eficiência de desempenho
 
