@@ -2,58 +2,73 @@
 
 ### Persona 1
 
-**Nome:** Kennedy
+**Nome:** Maria
 
-**Idade:** 16
-**Educação:** Ensino médio
+**Idade:** 27
+**Educação:** Ensino superior
 **Cidade:** Brasília-DF
-**Ocupação:** Estudante
+**Ocupação:** Advogada
 
-**Descrição:** Kennedy é um estudante do ensino médio com 16 que mora com seus pais e seu avô. Gosta de jogar e tocar guitarra em seu tempo livre. Kennedy pensa que um sistema poderia ajudar ele a cuidar de seu avô com a priorização de algumas tarefas
+**Descrição:** Maria é estudante de advocacia. Tem uma família pequena, morando com uma irmã pequena, seus pais e sua avó. Costuma passar seu tempo se dedicando aos estudos e, aos fins de semana, gosta de passear com sua família ou amigos. Maria quer um sistema que possa ajudar a família a cuidar de sua avó e definir tarefas adequadas para cada familiar.
 
 **Metas:** 
-- Controlar suas tarefas de forma fácil
+- Definir tarefas adequadas para familiares
 - Poder se organizar melhor devido aos estudos
 
 **Frustrações**:
-- Se sente perdido ao ter de realizar muitas tarefas
+- Costuma organizar tudo em papel, fazendo-a perder tempo
 
 ### Persona 2
 
 **Nome:** Marta
 
-**Idade:** 37
+**Idade:** 44
 **Educação:** Ensino superior 
 **Cidade:** Rio de Janeiro-RJ
 **Ocupação:** Enfermeira
 
-**Descrição:** Marta trabalha como enfermeira, além de ser casada e mãe de dois filhos. Gosta de passar o tempo com a família e ler livros em seu tempo livre. Marta cuida de sua mãe e não gosta dos aplicativos para organizar seus cuidados.
+**Descrição:** Marta é casada, mãe de dois filhos e trabalha com enfermagem. Gosta de passar seu tempo lendo e assistindo séries com a família. Marta passa parte do seu dia fora e precisa sempre lembrar seus filhos de dar o remédio à sua mãe. Um sistema facilitaria guardar essas informações, além das dosagens e o nome.
 
 **Metas:** 
-- Poder usar um sistema para organizar suas tarefas e de sua família
-- Cuidar de sua mãe de maneira adequada
+- Guardar informações sobre os remédios
 
 **Frustrações**:
-- Não se sente satisfeita com o uso de aplicativo atuais
-- Sente que não consegue organizar as tarefas para a familiar 
+- Precisa lembrar seus filhos frequentemente
+- Costuma passar batido alguns remédios por esquecimento
 
 ### Persona 3
 
 **Nome:** Joaquim
 
-**Idade:** 31
+**Idade:** 23
 **Educação:** Ensino superior 
 **Cidade:** Goiás-GO
-**Ocupação:** Advogado
+**Ocupação:** Estudante
 
-**Descrição:** Joaquim tem dois filhos e mora com sua esposa. Costuma passar seu tempo livre com sua família e às vezes fazendo longas caminhadas. Joaquim pretende baixar um aplicativo para ajudar a controlar suas tarefas e de sua família nos cuidados de sua mãe.
+**Descrição:** Joaquim tem uma família grande, com cinco irmãos e seus pais. Joaquim gosta de jogar videogame e tem bastante afinidade com tecnologia. Por possuir uma família grande, quer um sistema que possa cadastrar seus familiares e informações úteis para contato em cada tarefa, para o cuidado de seu avô.
 
 **Metas:** 
-- Entregar tarefas adequadas a cada familiar
-- Aproveitar o tempo de folga com seus interesses e sua família
+- Cadastrar informações de cada familiar
 
 **Frustrações**:
-- Costuma ter pouco tempo algumas vezes no mês
-- Acha que distribui de forma inadequada as tarefas
+- Muitos contatos de familiares para lembrar
 
 ## Histórias de usuário
+
+### Hdu 1
+
+**COMO** enfermeira
+**EU QUERO** poder definir tarefas adequadas para meus familiares
+**PARA** que seja possível todos contribuir com o cuidado
+
+### Hdu 2
+
+**COMO** cuidadora de uma idosa
+**EU QUERO** definir informações importantes de remédios
+**PARA** que eles sejam tomados nos horários e dosagens adequadas
+
+### Hdu 3
+
+**COMO** cuidador de um idoso
+**EU QUERO** guardar informações dos familiares ajudam no cuidado
+**PARA** que seja fácil de identificar as tarefas atreladas a esse familiar
