@@ -3,9 +3,7 @@
 
 #### Justificativa
 
-A Adequação Funcional foi selecionada como um atributo relevante para o projeto devido à necessidade de garantir que todas as funcionalidades relacionadas ao acompanhamento e gerenciamento de idosos estejam disponíveis e operem corretamente. O sistema deve permitir o cadastro de idosos, o registro de consultas, o gerenciamento de informações de saúde e a visualização dos dados de forma confiável, auxiliando cuidadores e profissionais responsáveis no acompanhamento dos pacientes.
-
-Como o sistema tem como objetivo central organizar informações importantes sobre os idosos e facilitar o acompanhamento de sua saúde, qualquer falha ou ausência de funcionalidades pode comprometer a utilização da plataforma. Portanto, é essencial assegurar que os requisitos definidos para o projeto sejam implementados integralmente e funcionem conforme esperado.
+Esse atributo foi selecionado, pois e de extrema importancia para o projeto garantir toda as funcionalidades que foram definidas em seu processo de levantamento de requisito estejam em pleno funcionamento.
 
 #### Meta Quantitativa
 
