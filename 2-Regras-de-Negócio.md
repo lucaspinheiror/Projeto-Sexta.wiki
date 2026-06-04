@@ -39,15 +39,15 @@
 
 ### Leis
 
-Nenhuma regra identificada no escopo analisado.
+Nenhuma regra identificada no escopo do projeto.
 
 ### Cultura
 
-Nenhuma regra identificada no escopo analisado.
+Nenhuma regra identificada no escopo do projeto.
 
 ### Premissas
 
-Nenhuma regra identificada no escopo analisado.
+Nenhuma regra identificada no escopo do projeto.
 
 ---
 
