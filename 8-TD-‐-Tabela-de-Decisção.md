@@ -1,5 +1,12 @@
 # Modelagem de Testes – Tabela de Decisão (TD)
 
+Legenda:
+
+- S = Sim
+- N = Não
+- NA = Não se aplica
+- X = Ação executada
+
 ## Caso de Uso: Criar Idoso
 
 ### Condições
@@ -152,14 +159,7 @@
 | Condições | R1 | R2 | R3 |
 |------------|----|----|----|
 | C1 | S | S | N |
-| C2 | S | N | - |
+| C2 | S | N | NA |
 | **A1** | X | | |
 | **A2** | | | X |
 | **A3** | | X | |
-
-Legenda:
-
-- S = Sim
-- N = Não
-- - = Não se aplica
-- X = Ação executada
