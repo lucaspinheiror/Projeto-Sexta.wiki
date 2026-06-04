@@ -1,29 +1,14 @@
-## Identificação dos atributos 
-### Adequação Funcional
+# 1 -  Identificação dos atributos 
+## Adequação Funcional
 
 #### Justificativa
 
-Esse atributo foi selecionado, pois e de extrema importancia para o projeto garantir toda as funcionalidades que foram definidas em seu processo de levantamento de requisito estejam em pleno funcionamento.
+Esse atributo foi selecionado, pois e de extrema importancia para o projeto garantir toda as funcionalidades que foram definidas em seu processo de levantamento de requisito estejam em pleno funcionamento. Alguns exemplos de funcionalidades que devem estar em pleno funcionamento, seriam cadastro de idosos, registro de consultas, cadastro de parentes, etc. 
 
 #### Meta Quantitativa
 
 * Implementar pelo menos 95% das funcionalidades previstas nos requisitos do sistema.
 * Obter aprovação em pelo menos 95% dos testes funcionais executados.
-* Garantir que as principais tarefas do sistema (cadastro de idosos, cadastro de consultas e visualização de informações) possam ser concluídas em até 3 etapas pelo usuário.
-
-#### Metodologia de Validação
-
-A validação será realizada por meio da execução de testes funcionais manuais e automatizados, verificando se as funcionalidades desenvolvidas atendem aos requisitos definidos pelo projeto.
-
-#### Ferramentas Utilizadas
-
-* Robot Framework para automação de testes funcionais.
-* Postman para validação dos endpoints da API.
-* Jira para acompanhamento dos requisitos e funcionalidades implementadas.
-
-#### Aplicação em Contexto Profissional
-
-Em um ambiente profissional, a adequação funcional poderia ser validada por meio de Testes de Aceitação do Usuário (UAT), realizados com profissionais da área da saúde, cuidadores e demais usuários finais. Além disso, seria possível coletar feedback contínuo após a implantação do sistema para identificar necessidades de melhoria e funcionalidades adicionais.
 
 
 ### Eficiência de desempenho
@@ -63,5 +48,10 @@ Em um ambiente profissional, a adequação funcional poderia ser validada por me
 - **Prestação de Contas:** N/A 
 - **Autenticidade:** N/A
 - **Resistência:** N/A
+
+# 2 - VALIDAÇÃO DO INDICIE 
+## Adequação Funcional
+### Metricas
+Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema
 
   
