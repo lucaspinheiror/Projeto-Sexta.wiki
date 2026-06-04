@@ -22,5 +22,5 @@
 | RNF002 | A interface do sistema deve ser implementada em React |
 | RNF003 | A autenticação não deve demorar mais de 3 segundos | 
 | RNF004 | A senha deve ter no mínimo 8 dígitos |
-
+| RNF005 | O sistema deve ter uma navegação fácil e intuitiva |
 
