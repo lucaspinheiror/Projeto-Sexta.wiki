@@ -1,0 +1,15 @@
+# Critérios de Aceitação dos Requisitos Funcionais
+
+| Requisito | Critérios de Aceitação |
+|-----------|------------------------|
+| RF001 | • O usuário deve conseguir cadastrar uma nova tarefa.<br>• A tarefa deve ser associada ao usuário autenticado.<br>• O sistema deve exibir uma mensagem de confirmação após o cadastro.<br>• A tarefa cadastrada deve aparecer na lista de tarefas do usuário. |
+| RF002 | • O usuário deve conseguir informar uma data para uma tarefa.<br>• O sistema deve validar o formato da data informada.<br>• A data deve ser vinculada à tarefa selecionada.<br>• A data cadastrada deve ser exibida nos detalhes da tarefa. |
+| RF003 | • O sistema deve permitir o cadastro das informações do idoso.<br>• Os campos obrigatórios devem ser preenchidos para concluir o cadastro.<br>• O sistema deve validar os dados informados.<br>• Após o cadastro, o sistema deve exibir uma mensagem de sucesso. |
+| RF004 | • O idoso deve conseguir acessar o sistema utilizando suas credenciais.<br>• O sistema deve validar usuário e senha informados.<br>• O acesso deve ser liberado quando as credenciais forem válidas.<br>• O sistema deve exibir uma mensagem de erro quando as credenciais forem inválidas. |
+| RF005 | • O sistema deve permitir o cadastro de um familiar associado ao idoso.<br>• Os dados obrigatórios (nome e idade) do familiar devem ser informados.<br>• O sistema deve confirmar o cadastro realizado.<br>• O familiar cadastrado deve aparecer na lista de familiares. |
+| RF006 | • O usuário deve conseguir selecionar uma tarefa para exclusão.<br>• O sistema deve solicitar confirmação antes de remover a tarefa.<br>• Após a confirmação, a tarefa deve ser removida do sistema.<br>• O sistema deve exibir uma mensagem de sucesso após a exclusão. |
+| RF007 | • O usuário deve conseguir editar os dados de uma tarefa existente.<br>• O sistema deve validar as informações alteradas.<br>• As alterações devem ser salvas corretamente.<br>• O sistema deve exibir uma mensagem de confirmação após a edição. |
+| RF008 | • O usuário deve conseguir cadastrar uma tarefa do tipo consulta.<br>• Devem ser informados os dados obrigatórios da consulta.<br>• A consulta deve ser associada ao usuário correspondente.<br>• A consulta cadastrada deve ser exibida na lista de tarefas. |
+| RF009 | • O usuário deve conseguir cadastrar uma tarefa do tipo remédio.<br>• Devem ser informados os dados obrigatórios do medicamento.<br>• A tarefa deve ser associada ao usuário correspondente.<br>• A tarefa de remédio deve ser exibida na lista de tarefas. |
+| RF010 | • O usuário deve conseguir visualizar todas as suas tarefas cadastradas.<br>• A listagem deve apresentar as informações principais de cada tarefa.<br>• As tarefas devem ser exibidas de forma organizada.<br>• A lista deve refletir inclusões, alterações e exclusões realizadas. |
+| RF011 | • O usuário deve conseguir visualizar a lista de familiares cadastrados.<br>• A lista deve exibir as informações dos familiares.<br>• Os dados apresentados devem corresponder aos registros cadastrados.<br>• A listagem deve ser atualizada após inclusões ou alterações. |
