@@ -6,6 +6,7 @@
 - N = Não
 - NA = Não se aplica
 - X = Ação executada
+- NE = Não executada
 
 ## Caso de Uso: Criar Idoso
 
@@ -35,8 +36,8 @@
 | C3 | S | S | S | N | S |
 | C4 | S | S | S | S | N |
 | C5 | S | S | S | S | S |
-| **A1** | X | | | | |
-| **A2** | | X | X | X | X |
+| **A1** | X | NE | NE | NE | NE |
+| **A2** | NE | X | X | X | X |
 
 ---
 
@@ -68,8 +69,8 @@
 | C3 | S | S | S | N | S |
 | C4 | S | S | S | S | N |
 | C5 | S | S | S | S | S |
-| **A1** | X | | | | |
-| **A2** | | X | X | X | X |
+| **A1** | X | NE | NE | NE | NE |
+| **A2** | NE | X | X | X | X |
 
 ---
 
@@ -99,8 +100,8 @@
 | C2 | S | S | N | S |
 | C3 | S | S | S | N |
 | C4 | S | S | S | S |
-| **A1** | X | | | |
-| **A2** | | X | X | X |
+| **A1** | X | NE | NE | NE |
+| **A2** | NE | X | X | X |
 
 ---
 
@@ -132,8 +133,8 @@
 | C3 | S | S | S | N | S |
 | C4 | S | S | S | S | N |
 | C5 | S | S | S | S | S |
-| **A1** | X | | | | |
-| **A2** | | X | X | X | X |
+| **A1** | X | NE | NE | NE | NE |
+| **A2** | NE | X | X | X | X |
 
 ---
 
@@ -160,6 +161,6 @@
 |------------|----|----|----|
 | C1 | S | S | N |
 | C2 | S | N | NA |
-| **A1** | X | | |
-| **A2** | | | X |
-| **A3** | | X | |
+| **A1** | X | NE | NE |
+| **A2** | NE | NE | X |
+| **A3** | NE | X | NE |
