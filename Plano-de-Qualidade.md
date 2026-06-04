@@ -10,6 +10,17 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 * Implementar pelo menos 90% das funcionalidades previstas nos requisitos do sistema.
 * Obter aprovação em pelo menos 90% dos testes funcionais executados.
 
+## Usabilidade
+
+Foi escolhido esse atributo, pois o sistema deve ser simples e intuitivo para que os parentes consigam realizar as ações no sistema de maneira fácil, e simples.
+
+#### Meta Quantitativa
+
+As principais funcionalidades do sistema deverão ser concluídas em até 4 cliques ou etapas pelo usuário.
+
+
+
+
 
 # 2 - VALIDAÇÃO DO INDICIE 
 ## Adequação Funcional
