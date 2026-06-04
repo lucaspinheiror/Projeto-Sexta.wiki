@@ -14,7 +14,7 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 # 2 - VALIDAÇÃO DO INDICIE 
 ## Adequação Funcional
 ### Metricas
-Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema
+Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema. Como também, o percentual de testes realizados com sucesso com base nos casos de teste que definimos
 
 
 
