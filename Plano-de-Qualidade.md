@@ -1,86 +1,128 @@
-# 1 -  Identificação dos atributos 
+# 1 - Identificação dos Atributos
+
 ## Adequação Funcional
 
-#### Justificativa
+### Justificativa
+Esse atributo foi selecionado, pois é de extrema importância para o projeto garantir que todas as funcionalidades definidas no processo de levantamento de requisitos estejam em pleno funcionamento. Entre essas funcionalidades estão o cadastro de idosos, registro de consultas e cadastro de parentes, entre outras.
 
-Esse atributo foi selecionado, pois e de extrema importancia para o projeto garantir toda as funcionalidades que foram definidas em seu processo de levantamento de requisito estejam em pleno funcionamento. Alguns exemplos de funcionalidades que devem estar em pleno funcionamento, seriam cadastro de idosos, registro de consultas, cadastro de parentes, etc. 
+### Meta Quantitativa
+- Implementar pelo menos 90% das funcionalidades previstas nos requisitos do sistema.
+- Obter aprovação em pelo menos 90% dos testes funcionais executados.
 
-#### Meta Quantitativa
-
-* Implementar pelo menos 90% das funcionalidades previstas nos requisitos do sistema.
-* Obter aprovação em pelo menos 90% dos testes funcionais executados.
+---
 
 ## Usabilidade
 
-Foi escolhido esse atributo, pois o sistema deve ser simples e intuitivo para que os parentes consigam realizar as ações no sistema de maneira fácil, e simples.
+### Justificativa
+Esse atributo foi escolhido porque o sistema deve ser simples e intuitivo, permitindo que os usuários consigam realizar as ações de forma fácil e rápida, sem necessidade de treinamento complexo.
 
-#### Meta Quantitativa
+### Meta Quantitativa
+- As principais funcionalidades devem ser concluídas em até 4 cliques ou etapas.
+- Mensagens de erro devem ser claras e compreensíveis.
+- Interface deve manter padrão visual consistente.
+- O usuário deve corrigir erros em no máximo 2 ações.
 
-As principais funcionalidades do sistema deverão ser concluídas em até 4 cliques ou etapas pelo usuário.
-Os campos obrigatórios exibem mensagens de erro compreensíveis.
-Todos os formulários utilizam o mesmo padrão de botões, cores e validações.
-O usuário deve conseguir corrigir erros de preenchimento em no máximo 2 ações.
-
+---
 
 ## Eficiência de Desempenho
 
-#### Justificativa
+### Justificativa
+Esse atributo foi selecionado para garantir que o sistema tenha bom desempenho, evitando lentidão e proporcionando experiência fluida ao usuário.
 
-Esse atributo foi selecionado pois é importante para o projeto garantir que o sistema tenha um bom desempenho durante seu uso, evitando lentidão e garantindo uma experiência fluida para os usuários. Como o sistema será utilizado para o gerenciamento de informações de idosos, é essencial que as páginas carreguem rapidamente e que as requisições sejam respondidas em um tempo adequado.
+### Meta Quantitativa
+- Tempo de resposta: até 2 segundos.
+- Carregamento de páginas principais: até 3 segundos.
+- Uso de CPU e memória abaixo de 70%.
 
-#### Meta Quantitativa
+---
 
-* O tempo de resposta das requisições do sistema deve ser de até 2 segundos em condições normais de uso.
-* As páginas principais do sistema devem carregar em até 3 segundos.
-* O sistema deve manter o consumo de recursos (CPU e memória) em níveis aceitáveis, sem ultrapassar 70% durante o uso normal.
+# 2 - Validação do Índice
 
-
-
-# 2 - VALIDAÇÃO DO INDICIE 
 ## Adequação Funcional
-### Métricas
 
-Será utilizado o percentual de funcionalidades em funcionamento em relação ao total de funcionalidades definidas para o sistema. Como também, será utilizado o percentual de testes executados com sucesso com base nos casos de teste definidos pelo time.
+### Métricas
+- Percentual de funcionalidades implementadas.
+- Percentual de testes funcionais aprovados.
 
 ### Ferramentas
+- Postman (testes de API)
+- Robot Framework (testes automatizados)
+- Selenium (testes de interface)
 
-As ferramentas utilizadas serão Postman, Robot Framework e Selenium para realizar a validação e os testes das funcionalidades do sistema.
+### Exemplo de validação
+Caso de teste: Cadastro de idoso  
+Resultado esperado: Cadastro realizado com sucesso  
+Resultado obtido: Status 200 OK  
+Status: APROVADO  
+
+---
 
 ## Usabilidade
+
 ### Métricas
 
-####Time on Task
-Medir o tempo médio que o usuário leva para completar uma tarefa no sistema.
+Time on Task: tempo médio para concluir uma tarefa.  
+Número de cliques: quantidade de interações necessárias.
 
-#### Número de cliques / etapas
-
-Medir a quantidade de cliques ou etapas necessárias para que o usuário consiga completar uma tarefa no sistema.
-
-Exemplo:
-Sistema considerado bom permite que o usuário realize ações principais, como cadastro de idoso ou consulta, em aproximadamente 2 a 3 cliques. Já sistemas mais complexos podem exigir entre 6 a 10 cliques para a mesma tarefa, o que reduz a usabilidade.
+Exemplo: 2 a 4 cliques por tarefa em sistemas eficientes.
 
 ### Ferramentas
+Selenium com Python.
 
-O teste dessas métricas será realizado utilizando o Selenium, simulando a interação de um usuário real com o sistema. A ferramenta será utilizada para automatizar o fluxo das principais funcionalidades, como cadastro de idosos e consultas.
+### Exemplo (Selenium Python)
 
-Para medir o Time on Task, será registrado o tempo de início e fim da execução de cada tarefa automatizada no Selenium, permitindo calcular o tempo total gasto pelo usuário para concluir a ação.
+import time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
 
-Além disso, será contabilizado o número de cliques e interações realizadas durante o fluxo da tarefa, considerando cada ação executada pelo Selenium na interface, como cliques em botões, preenchimento de campos e navegação entre telas.
-`int cliques = 0;
+driver = webdriver.Chrome()
 
-driver.findElement(By.id("botaoLogin")).click();
-cliques++;
+cliques = 0
+inicio = time.time()
 
-driver.findElement(By.id("menu")).click();
-cliques++;
+driver.find_element(By.ID, "botaoLogin").click()
+cliques += 1
 
-System.out.println("Total de cliques: " + cliques);`
+driver.find_element(By.ID, "menu").click()
+cliques += 1
 
-Dessa forma, será possível avaliar a eficiência da usabilidade do sistema com base no tempo necessário e no esforço (número de interações) para concluir as tarefas principais.
+driver.find_element(By.ID, "cadastroIdoso").click()
+cliques += 1
 
-`long inicio = System.currentTimeMillis();` -> `long fim = System.currentTimeMillis();`
+fim = time.time()
 
+print("Total de cliques:", cliques)
+print("Tempo total:", fim - inicio)
 
-### Eficiência de desempenho
+driver.quit()
 
+---
 
+## Eficiência de Desempenho
+
+### Métricas
+- Tempo de resposta
+- Tempo de carregamento de página
+- Consumo de CPU e memória
+
+### Ferramentas
+- JMeter
+- Postman
+- Chrome DevTools
+
+### Exemplo (Selenium Python)
+
+import time
+from selenium import webdriver
+
+driver = webdriver.Chrome()
+
+inicio = time.time()
+
+driver.get("http://sistema/cadastro-idoso")
+
+fim = time.time()
+
+print("Tempo de carregamento:", fim - inicio)
+
+driver.quit()
