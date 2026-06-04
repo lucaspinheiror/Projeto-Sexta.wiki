@@ -184,17 +184,3 @@
 | BVA75 | 0 | Erro |
 | BVA76 | 1 | Sucesso |
 | BVA77 | 2 | Sucesso |
-
-Aplicável para:
-- Buscar Idoso
-- Editar Idoso
-- Excluir Idoso
-- Buscar Parente
-- Editar Parente
-- Excluir Parente
-- Buscar Remédio
-- Editar Remédio
-- Excluir Remédio
-- Buscar Consulta
-- Editar Consulta
-- Excluir Consulta
