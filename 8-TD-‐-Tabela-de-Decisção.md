@@ -1,6 +1,6 @@
 # Modelagem de Testes – Tabela de Decisão (TD)
 
-# Legendas:
+### Legendas
 
 - S = Sim
 - N = Não
