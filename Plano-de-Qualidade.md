@@ -7,8 +7,8 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 
 #### Meta Quantitativa
 
-* Implementar pelo menos 95% das funcionalidades previstas nos requisitos do sistema.
-* Obter aprovação em pelo menos 95% dos testes funcionais executados.
+* Implementar pelo menos 90% das funcionalidades previstas nos requisitos do sistema.
+* Obter aprovação em pelo menos 90% dos testes funcionais executados.
 
 
 # 2 - VALIDAÇÃO DO INDICIE 
