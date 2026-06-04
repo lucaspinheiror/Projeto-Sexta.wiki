@@ -13,8 +13,13 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 
 # 2 - VALIDAÇÃO DO INDICIE 
 ## Adequação Funcional
-### Metricas
-Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema. Como também, o percentual de testes realizados com sucesso com base nos casos de teste que definimos
+### Métricas
+
+Será utilizado o percentual de funcionalidades em funcionamento em relação ao total de funcionalidades definidas para o sistema. Como também, será utilizado o percentual de testes executados com sucesso com base nos casos de teste definidos pelo time.
+
+### Ferramentas
+
+As ferramentas utilizadas serão Postman, Robot Framework e Selenium para realizar a validação e os testes das funcionalidades do sistema.
 
 
 
