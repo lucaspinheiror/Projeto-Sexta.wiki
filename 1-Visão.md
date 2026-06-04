@@ -7,7 +7,7 @@ Dessa forma, surge a necessidade de uma solução tecnológica que permita a coo
 
 ## Objetivo geral
 
-Desenvolver uma plataforma web colaborativa para auxiliar familiares na gestão compartilhada dos cuidados de pessoas idosas, permitindo a organização, atribuição e acompanhamento de tarefas relacionadas à rotina e ao bem-estar do assistido.
+Desenvolver uma plataforma web colaborativa para apoiar a gestão dos cuidados de pessoas idosas, permitindo a organização, distribuição e acompanhamento de tarefas entre familiares responsáveis, com o intuito de aprimorar a comunicação, a coordenação das atividades e a qualidade da assistência prestada.
 
 
 
