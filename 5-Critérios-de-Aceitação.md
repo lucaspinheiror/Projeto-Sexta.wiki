@@ -1,4 +1,4 @@
-# Critérios de Aceitação dos Requisitos Funcionais
+# Critérios de Aceitação
 
 | Requisito | Critérios de Aceitação |
 |-----------|------------------------|
