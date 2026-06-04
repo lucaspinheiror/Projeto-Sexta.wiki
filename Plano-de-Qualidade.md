@@ -17,9 +17,9 @@ Foi escolhido esse atributo, pois o sistema deve ser simples e intuitivo para qu
 #### Meta Quantitativa
 
 As principais funcionalidades do sistema deverão ser concluídas em até 4 cliques ou etapas pelo usuário.
-
-
-
+Os campos obrigatórios exibem mensagens de erro compreensíveis.
+Todos os formulários utilizam o mesmo padrão de botões, cores e validações.
+O usuário deve conseguir corrigir erros de preenchimento em no máximo 2 ações.
 
 
 # 2 - VALIDAÇÃO DO INDICIE 
