@@ -72,6 +72,6 @@ Nenhuma regra identificada no escopo do projeto.
 
 ## Classificação das Regras de Validação
 
-| Classificação | Descrição |
-|--------------|-----------|
-| Restrição | Todas as regras de validação identificadas (RV01 a RV14) são classificadas como restrições, pois definem limites, obrigatoriedades ou condições para aceitação dos dados pelo sistema. |
+### Restrições
+
+Todas as regras de validação identificadas (RV01 a RV14) são classificadas como **restrições**, pois definem limites, obrigatoriedades ou condições para aceitação dos dados pelo sistema.
