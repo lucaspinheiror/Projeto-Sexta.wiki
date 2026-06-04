@@ -11,6 +11,19 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 * Obter aprovação em pelo menos 95% dos testes funcionais executados.
 
 
+# 2 - VALIDAÇÃO DO INDICIE 
+## Adequação Funcional
+### Metricas
+Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema
+
+
+
+
+
+
+
+# Rascunho
+
 ### Eficiência de desempenho
 
 - **Comportamento de tempo:** Deve-se garantir que o sistema tenha um tempo de resposta curto, pois assim não prejudica a experiência do usuário.
@@ -49,9 +62,8 @@ Esse atributo foi selecionado, pois e de extrema importancia para o projeto gara
 - **Autenticidade:** N/A
 - **Resistência:** N/A
 
-# 2 - VALIDAÇÃO DO INDICIE 
-## Adequação Funcional
-### Metricas
-Utilização de percentual para calcular a porcentagem de funcionalidades que estão em pleno funcionamento comparando com o total de funcionalidades definidas no sistema
+
+
+
 
   
